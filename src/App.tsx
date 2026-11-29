@@ -8,8 +8,9 @@ import { Hud } from "./ui/hud";
 import { Menu } from "./ui/menu";
 import { Report } from "./ui/report";
 import { SituationPanel } from "./ui/situation-panel";
+import { SituationSheet } from "./ui/situation-sheet";
 import { Generating, WaveReport } from "./ui/wave-report";
-import { useCompact } from "./ui/use-compact";
+import { useCompact, useNarrow } from "./ui/use-compact";
 import { useOverlayInset } from "./ui/use-overlay-inset";
 
 const DevPanel = lazy(() => import("./ui/dev/dev-panel"));
@@ -17,6 +18,7 @@ const DevPanel = lazy(() => import("./ui/dev/dev-panel"));
 function Overlay() {
   const phase = useGame((s) => s.phase);
   const compact = useCompact();
+  const narrow = useNarrow();
   const hud = useRef<HTMLElement>(null);
   const panel = useRef<HTMLElement>(null);
   const summary = phase === "report" || phase === "wave-report";
@@ -34,9 +36,11 @@ function Overlay() {
         )}
       >
         {summary ? (
-          <div className="flex size-full items-center justify-center">{phase === "report" ? <Report /> : <WaveReport />}</div>
+          <div className="flex size-full items-center justify-center">{phase === "report" ? <Report /> : <WaveReport ref={panel} />}</div>
         ) : phase === "generating" ? (
           <Generating />
+        ) : narrow ? (
+          <SituationSheet ref={panel} />
         ) : (
           <SituationPanel ref={panel} />
         )}

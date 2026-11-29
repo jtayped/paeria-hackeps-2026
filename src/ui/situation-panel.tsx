@@ -13,7 +13,7 @@ import { useCompact } from "./use-compact";
 
 const listFormat = new Intl.ListFormat("ca", { type: "conjunction" });
 
-function Options({ compact }: { compact: boolean }) {
+export function Options({ compact }: { compact: boolean }) {
   const situation = useGame((s) => s.situation());
   const budget = useGame((s) => s.city.budget);
   const catalogue = useGame((s) => s.city.catalogue);
@@ -68,7 +68,7 @@ function Options({ compact }: { compact: boolean }) {
   );
 }
 
-function Waiting() {
+export function Waiting() {
   return (
     <div className="flex flex-col gap-3 py-2" role="status">
       <div className="flex gap-1.5">
@@ -92,14 +92,14 @@ export function SituationPanel({ ref }: { ref: Ref<HTMLElement> }) {
   return (
     <aside
       ref={ref}
-      className={cn("bg-card text-card-foreground shadow-panel flex max-h-full w-full flex-col overflow-hidden rounded-3xl sm:w-[26rem]", compact && "sm:w-[22rem]", "max-sm:rounded-b-none")}
+      className={cn("bg-card text-card-foreground shadow-panel flex max-h-full w-full flex-col overflow-hidden rounded-3xl sm:w-[26rem]", compact && "sm:w-[22rem]")}
     >
       <div
         className={cn(
           // the fade covers only the bottom padding, so it shows just while more content is scrolled out of view
           "flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-5 [mask-image:linear-gradient(to_bottom,#000_calc(100%-1rem),transparent)] sm:p-6",
           compact && "gap-4 p-4 sm:p-4",
-          reacting ? "pb-4 sm:pb-4" : "max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))]",
+          reacting && "pb-4 sm:pb-4",
         )}
       >
         <div className={cn("flex flex-col gap-2", compact && "gap-1")}>
@@ -123,7 +123,7 @@ export function SituationPanel({ ref }: { ref: Ref<HTMLElement> }) {
         {reacting && <Reactions />}
       </div>
       {reacting && (
-        <footer className={cn("flex shrink-0 px-5 pb-5 sm:px-6 sm:pb-6", compact && "px-4 pb-4 sm:px-4 sm:pb-4", "max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))]")}>
+        <footer className={cn("flex shrink-0 px-5 pb-5 sm:px-6 sm:pb-6", compact && "px-4 pb-4 sm:px-4 sm:pb-4")}>
           <NextButton />
         </footer>
       )}
