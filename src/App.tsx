@@ -8,6 +8,7 @@ import { Hud } from "./ui/hud";
 import { KeyHint } from "./ui/key-hint";
 import { Menu } from "./ui/menu";
 import { Report } from "./ui/report";
+import { SceneLoading } from "./ui/scene-loading";
 import { SituationPanel } from "./ui/situation-panel";
 import { SituationSheet } from "./ui/situation-sheet";
 import { Generating, WaveReport } from "./ui/wave-report";
@@ -60,6 +61,7 @@ export default function App() {
   return (
     <>
       <CityScene />
+      <SceneLoading />
       {useDev.getState().enabled ? (
         <Suspense fallback={null}>
           <DevPanel />

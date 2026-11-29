@@ -8,6 +8,8 @@ import { PALETTE } from "./palette";
 
 /** Sky at the horizon, which the fog fades into. */
 export const DAY_SKY = new THREE.Color("#d2e9fa");
+/** The day sky dome below the horizon band, which fills most of the view from the camera's height. */
+export const DAY_SKY_LOW = "#a6d0f3";
 const NIGHT_SKY = new THREE.Color("#1d2b55");
 
 /**
@@ -38,7 +40,7 @@ export function Lighting() {
       groundDay: new THREE.Color("#f1e4cf"),
       groundNight: new THREE.Color("#2a2f4a"),
       top: [new THREE.Color("#86c2f2"), new THREE.Color("#111d45")],
-      bottom: [new THREE.Color("#a6d0f3"), new THREE.Color("#16244d")],
+      bottom: [new THREE.Color(DAY_SKY_LOW), new THREE.Color("#16244d")],
     }),
     [],
   );

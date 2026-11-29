@@ -186,9 +186,10 @@ function place(def: LandmarkDef, geom: SceneGeometry, reach: (a: number) => numb
       // built in world heights, so y is 0
       // the wall breaks off wherever a building stands in it, from the cap's back to a metre in front of the face, and
       // rises to the upper ground; a lower one is buried in the slope behind the wall
+      const boxes = geom.buildings.map((b) => boundsOf(b.outer, 0));
       const stations = wallStations(t, def.line).map((s) => {
         const band = [s.back, (s.back + s.face) / 2, s.face + 1].map((d): Vec2 => [s.p[0] + s.n[0] * d, s.p[1] + s.n[1] * d]);
-        const rises = (b: BuildingGeom) => band.some(([x, z]) => inPolygon(x, z, b.outer, b.holes)) && roof(b) > s.top - 1.5;
+        const rises = (b: BuildingGeom, i: number) => band.some(([x, z]) => boxes[i](x, z) && inPolygon(x, z, b.outer, b.holes)) && roof(b) > s.top - 1.5;
         return { ...s, open: geom.buildings.some(rises) };
       });
       const outer = wallFootprint(stations);
@@ -230,6 +231,16 @@ export function sceneCircle(reach: (a: number) => number): Circle {
   return { at, radius: Math.max(...pts.map((p) => Math.hypot(p[0] - at[0], p[1] - at[1]))) };
 }
 
+/**
+ * Whether a point lies within `margin` of a ring's bounding box: a cheap test to run before the polygon ones, which
+ * against every footprint and every point are most of the time spent laying out a place.
+ */
+function boundsOf(ring: Vec2[], margin: number): (x: number, z: number) => boolean {
+  const [xs, zs] = [ring.map((p) => p[0]), ring.map((p) => p[1])];
+  const [x0, x1, z0, z1] = [Math.min(...xs) - margin, Math.max(...xs) + margin, Math.min(...zs) - margin, Math.max(...zs) + margin];
+  return (x, z) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+}
+
 export const obstacles = (marks: PlacedLandmark[]): BuildingGeom[] => marks.flatMap((m) => (m.obstacle ? [m.obstacle] : []));
 
 /** How far passers-by keep from a landmark's footprint; they walk up to 1.2 m either side of their route. */
@@ -239,7 +250,9 @@ const WALK_CLEAR = 1.5;
 export function clearOf(lines: Vec2[][], marks: PlacedLandmark[]): Vec2[][] {
   const blocks = obstacles(marks);
   if (!blocks.length) return lines;
-  const blocked = ([x, z]: Vec2) => blocks.some((b) => inPolygon(x, z, b.outer, b.holes) || b.outer.some((p, i) => segDist(x, z, b.outer[i ? i - 1 : b.outer.length - 1], p) < WALK_CLEAR));
+  const boxes = blocks.map((b) => boundsOf(b.outer, WALK_CLEAR));
+  const blocked = ([x, z]: Vec2) =>
+    blocks.some((b, i) => boxes[i](x, z) && (inPolygon(x, z, b.outer, b.holes) || b.outer.some((p, j) => segDist(x, z, b.outer[j ? j - 1 : b.outer.length - 1], p) < WALK_CLEAR)));
   const out: Vec2[][] = [];
   for (const line of lines) {
     let cur: Vec2[] = [];

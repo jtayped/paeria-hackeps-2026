@@ -10,7 +10,7 @@ export function loadScene(placeId: string): Promise<SceneGeometry> {
       if (!r.ok) throw new Error(`scene ${placeId}: ${r.status}`);
       return r.json() as Promise<SceneGeometry>;
     });
-    p.catch(() => cache.delete(placeId));
+    // a failed load stays cached: dropping it makes React's retry after the error fetch again, in an endless loop
     cache.set(placeId, p);
   }
   return p;

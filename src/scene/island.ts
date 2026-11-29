@@ -19,7 +19,9 @@ export function islandBase(geom: SceneGeometry, reach: (a: number) => number = (
     for (let j = 0; j < t.rows; j++)
       for (let i = 0; i < t.cols; i++) {
         const [x, z] = [t.x0 + i * t.cellM, t.z0 + j * t.cellM];
-        if (Math.hypot(x, z) <= reach(Math.atan2(z, x)) + t.cellM) low = Math.min(low, t.heights[j * t.cols + i]);
+        const h = t.heights[j * t.cols + i];
+        // reach is slow with lobes, so it is only asked for cells that would lower the bottom
+        if (h < low && Math.hypot(x, z) <= reach(Math.atan2(z, x)) + t.cellM) low = h;
       }
   return low - DEPTH;
 }
