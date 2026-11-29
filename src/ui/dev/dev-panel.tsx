@@ -6,6 +6,7 @@ import { SEASON } from "@/game/situations";
 import { useGame } from "@/game/store";
 import { DevNotes, Section } from "./dev-notes";
 import { LookEditor } from "./look-editor";
+import { Saves } from "./saves";
 
 const LAYER_LABEL: Record<LayerId, string> = {
   buildings: "edificis",
@@ -104,6 +105,8 @@ export default function DevPanel() {
       </Section>
 
       {!overview && <LookEditor />}
+
+      <Saves />
 
       <DevNotes placeId={placeId} />
 
