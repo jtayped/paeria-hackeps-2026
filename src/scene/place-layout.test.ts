@@ -6,6 +6,7 @@ import { PLACES } from "@/game/places";
 import { terrainAt } from "@/game/terrain";
 import { WALL_SINK } from "./buildings";
 import { layoutPlace } from "./place-layout";
+import { CIRCLE_RADIUS, inSight } from "./spots";
 
 describe.each(Object.keys(PLACES))("%s", (id) => {
   const geom = JSON.parse(readFileSync(`public/scenes/${id}.json`, "utf8")) as SceneGeometry;
@@ -47,6 +48,23 @@ describe.each(Object.keys(PLACES))("%s", (id) => {
       expect(top.point.y - ground(x, z)).toBeGreaterThan(-0.01);
       expect(top.point.y - ground(x, z)).toBeLessThan(0.1);
     }
+  });
+
+  test("citizens stand in one loose circle, in view and clear of each other's rings", () => {
+    const { spots, foot, azimuth, view } = layout;
+    expect(spots).toHaveLength(4);
+    const cx = spots.reduce((s, p) => s + p[0], 0) / 4;
+    const cz = spots.reduce((s, p) => s + p[1], 0) / 4;
+    for (const [i, s] of spots.entries()) {
+      expect(foot.free(s[0], s[1], 1.5)).toBe(true);
+      expect(inSight(foot, s[0], s[1], azimuth, view.polar)).toBe(true);
+      expect(Math.hypot(s[0] - cx, s[1] - cz)).toBeLessThan(CIRCLE_RADIUS + 1);
+      for (const t of spots.slice(i + 1)) expect(Math.hypot(s[0] - t[0], s[1] - t[1])).toBeGreaterThan(4.3);
+    }
+  });
+
+  test("the idle camera has room to swing round the group", () => {
+    expect(layout.orbit[1] - layout.orbit[0]).toBeGreaterThan(0.2);
   });
 
   test("bunting hangs from facades, above head height", () => {

@@ -1,6 +1,6 @@
 import { Html } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { CITIZENS } from "@/game/citizens";
 import type { TerrainGeom, Vec2 } from "@/game/geometry-types";
@@ -12,25 +12,53 @@ import { Figure } from "./citizen/Figure";
 import { cloth } from "./citizen/paint";
 import { FIGURE_SCALE, makeRingMaterial } from "./citizen-look";
 import { angleTo, pose, targetYaw, type PoseInput } from "./citizen-pose";
+import { chatTalker, speakerAt, speakingOrder } from "./citizen-talk";
 import { Laptop, Props, ShoppingBag, Skateboard } from "./citizen-props";
 import { env, reducedMotion } from "./env";
 import { terrainNormal } from "./geometry";
 import { CITIZEN_INK, softToon } from "./materials";
 import { Wheelchair } from "./Wheelchair";
 
+/** Who holds the floor in the group right now, and where they stand. */
+interface Floor {
+  id: CitizenId | null;
+  at: Vec2 | null;
+}
+
 export function Citizens({ spots, terrain }: { spots: Vec2[]; terrain: TerrainGeom | undefined }) {
   const involved = useGame((s) => s.situation().involved);
+  const reactions = useGame((s) => (s.phase === "reacting" ? s.lastResult?.reactions : undefined));
+  const order = useMemo(() => (reactions ? speakingOrder(reactions, involved) : null), [reactions, involved]);
   const center = useMemo<Vec2>(() => [spots.reduce((s, p) => s + p[0], 0) / spots.length, spots.reduce((s, p) => s + p[1], 0) / spots.length], [spots]);
+  const floor = useRef<Floor>({ id: null, at: null });
+  const spokeFrom = useRef<number | null>(null);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (order && spokeFrom.current === null) spokeFrom.current = t;
+    if (!order) spokeFrom.current = null;
+    const id = order ? speakerAt(order, t - spokeFrom.current!) : involved[chatTalker(t, involved.length)];
+    const at = id ? spots[involved.indexOf(id)] : null;
+    floor.current = { id, at };
+    env.speaker = order ? at : null;
+  });
+  useEffect(
+    () => () => {
+      env.speaker = null;
+    },
+    [],
+  );
+
   return (
     <>
       {involved.map((id, i) => (
-        <Citizen key={id} id={id} spot={spots[i]} center={center} index={i} terrain={terrain} />
+        <Citizen key={id} id={id} spot={spots[i]} center={center} index={i} floor={floor} terrain={terrain} />
       ))}
     </>
   );
 }
 
-function Citizen({ id, spot, center, index, terrain }: { id: CitizenId; spot: Vec2; center: Vec2; index: number; terrain: TerrainGeom | undefined }) {
+function Citizen({ id, spot, center, index, floor, terrain }: { id: CitizenId; spot: Vec2; center: Vec2; index: number; floor: RefObject<Floor>; terrain: TerrainGeom | undefined }) {
   const card = CITIZENS[id];
   const look = card.look;
   const seated = id === "jordi";
@@ -71,12 +99,14 @@ function Citizen({ id, spot, center, index, terrain }: { id: CitizenId; spot: Ve
     const toCenter = Math.atan2(center[0] - spot[0], center[1] - spot[1]);
     const k = 1 - Math.exp(-dt * 5);
 
-    const input: PoseInput = { mood, phase, t, seated, open, motion: reducedMotion ? 0 : 1, toCam, toCenter };
+    const { id: talker, at } = floor.current;
+    const toTalker = at && talker !== id ? Math.atan2(at[0] - spot[0], at[1] - spot[1]) : null;
+    const input: PoseInput = { mood, phase, t, seated, open, motion: reducedMotion ? 0 : 1, toCam, toCenter, talking: talker === id, toTalker };
     yaw.current += angleTo(yaw.current, targetYaw(input)) * k;
     root.current.rotation.y = yaw.current;
 
     const m = input.motion;
-    const { hop, lean: targetLean, sway, roll, headYaw, aL, aR } = pose(input);
+    const { hop, lean: targetLean, sway, roll, headYaw, nod, aL, aR } = pose(input);
     const breathe = Math.sin(t * 2.1) * 0.012 * m;
 
     lean.current += (targetLean - lean.current) * k;
@@ -85,6 +115,7 @@ function Citizen({ id, spot, center, index, terrain }: { id: CitizenId; spot: Ve
     body.current.rotation.set(lean.current, 0, roll);
     body.current.scale.set(1, 1 + breathe, 1);
     head.current.rotation.y += (headYaw - head.current.rotation.y) * k;
+    head.current.rotation.x += (nod - head.current.rotation.x) * k * 2;
     armL.current.rotation.x += (aL[0] - armL.current.rotation.x) * k * 1.5;
     armL.current.rotation.z += (aL[1] - armL.current.rotation.z) * k * 1.5;
     armR.current.rotation.x += (aR[0] - armR.current.rotation.x) * k * 1.5;

@@ -1,6 +1,6 @@
 import type { SceneGeometry, Vec2 } from "@/game/geometry-types";
 import { terrainAt } from "@/game/terrain";
-import { Footprints, inPolygon, nearWay, terrainSlope } from "./geometry";
+import { Footprints, inPolygon, nearWay, rng, terrainSlope } from "./geometry";
 
 /**
  * How the situation camera frames the citizens: its polar angle, its distance in metres, and how far
@@ -16,16 +16,16 @@ export interface SituationView {
 }
 
 /** The situation camera of every place not in `VIEWS`, and of every place on narrow screens, whose free strip above the panel is too short for a backdrop. */
-export const DEFAULT_VIEW: SituationView = { polar: 0.8, distance: 150, lift: 0 };
+export const DEFAULT_VIEW: SituationView = { polar: 0.8, distance: 115, lift: 0 };
 
 /**
- * Situation cameras that differ from the default. Sant Joan: from the south-south-east, looking up the
- * square past the Església de Sant Joan to the hill with the Seu Vella on top. The tower stands 170 m behind
- * the citizens and 122 m above them, so the whole hill only fits the 20° view from far back; the polar
- * can't go past about 1.1 or the roofs on the square's south side hide the citizens.
+ * Situation cameras that differ from the default. Sant Joan: from the south-south-east, looking up the square
+ * past the Església de Sant Joan to the slopes of the Seu Vella hill. The whole hill with the tower on top only
+ * fits the 20° view from about 600 m back, where the citizens shrink to a few pixels, so the camera stays close
+ * and leaves the tower to the overview.
  */
 const VIEWS: Record<string, SituationView> = {
-  "sant-joan": { azimuth: 0.3, polar: 1.1, distance: 580, lift: 0.11 },
+  "sant-joan": { azimuth: 0.3, polar: 0.9, distance: 145, lift: 0.11 },
 };
 
 export const situationView = (placeId: string): SituationView => VIEWS[placeId] ?? DEFAULT_VIEW;
@@ -53,6 +53,15 @@ export function inSight(foot: Footprints, x: number, z: number, azimuth: number,
   for (const w of [-1.8, 0, 1.8])
     for (let d = 1; d < 70; d += 1) if (reach(foot, x + sx * d + sz * w, z + sz * d - sx * w, ground) > slope * d) return false;
   return true;
+}
+
+/** How far the camera may swing either side of `azimuth`, up to `max` radians each way, with the whole group still in sight: [left, right] offsets. */
+export function orbitArc(foot: Footprints, spots: Vec2[], azimuth: number, polar: number, max = 0.6): [number, number] {
+  const clear = (off: number) => spots.every(([x, z]) => inSight(foot, x, z, azimuth + off, polar));
+  let [lo, hi] = [0, 0];
+  while (lo > -max && clear(lo - 0.05)) lo -= 0.05;
+  while (hi < max && clear(hi + 0.05)) hi += 0.05;
+  return [lo, hi];
 }
 
 /**
@@ -110,4 +119,30 @@ export function findSpots(geom: SceneGeometry, count: number, foot = new Footpri
   }
   while (spots.length < count) spots.push([anchor[0] + spots.length * 4, anchor[1]]);
   return spots;
+}
+
+/** How far the citizens in a group stand from its centre: enough that neighbours' satisfaction rings don't overlap. */
+export const CIRCLE_RADIUS = 3.8;
+
+/**
+ * The citizens standing in a loose circle, as people do when they talk: around the first of `centres` where
+ * everyone in it stands clear of buildings and roads, on gentle ground and in view, each nudged a little along
+ * and across the circle so it doesn't look drilled.
+ */
+export function circleAround(geom: SceneGeometry, foot: Footprints, centres: Vec2[], count: number, visible: (x: number, z: number) => boolean, seed: number): Vec2[] {
+  const ok = (x: number, z: number) => foot.free(x, z, 1.5) && terrainSlope(geom.terrain, x, z) <= MAX_SLOPE && !nearWay(x, z, geom.ways, ROADS, 0.5) && visible(x, z);
+  const rand = rng(seed);
+  const jitter = Array.from({ length: count }, () => [rand() - 0.5, rand() - 0.5]);
+  const ring = ([cx, cz]: Vec2, turn: number) =>
+    jitter.map(([da, dr], i): Vec2 => {
+      const a = turn + ((i + da * 0.13) / count) * Math.PI * 2;
+      const r = CIRCLE_RADIUS + dr * 0.5;
+      return [cx + Math.sin(a) * r, cz + Math.cos(a) * r];
+    });
+  for (const c of centres)
+    for (let k = 0; k < 6; k++) {
+      const spots = ring(c, (k / 6) * (Math.PI / 2) + rand() * 0.2);
+      if (spots.every(([x, z]) => ok(x, z))) return spots;
+    }
+  return ring(centres[0], 0);
 }
