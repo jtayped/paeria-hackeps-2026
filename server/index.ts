@@ -1,15 +1,24 @@
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 import { cityRequestSchema } from "./context";
 import { estimate, estimateRequestSchema } from "./estimate";
 import { pinnedCost, react, reactRequestSchema, report } from "./game-ai";
+import { FixedWindow, rateLimit } from "./rate-limit";
 import { generateSituation, situationRequestSchema } from "./situation-ai";
 
 const app = new Hono();
 
 app.get("/api/health", (c) => c.json({ ok: true }));
+
+// A full run's city state stays well under this; anything bigger isn't from the game.
+app.use("/api/*", bodyLimit({ maxSize: 512 * 1024, onError: (c) => c.json({ error: "too_large" }, 413) }));
+app.use(
+  "/api/*",
+  rateLimit({ perIp: [new FixedWindow(30, 60_000), new FixedWindow(300, 3_600_000)], global: new FixedWindow(600, 60_000) }),
+);
 
 app.post("/api/react", async (c) => {
   const body = reactRequestSchema.safeParse(await c.req.json().catch(() => null));
