@@ -5,11 +5,14 @@ import { decisionFor, resolveReplaces, START_BUDGET, type Catalogue, type Measur
 import { PLACES } from "./places";
 import { clamp, shiftPlace, toMeasure } from "./rules";
 import type { RawGeneratedSituation } from "./schema";
-import { SEASON } from "./situations";
+import { ROUND_OPENERS, SEASON } from "./situations";
 import { INDICATOR_KEYS } from "./types";
 import type { CityState, CitizenId, HistoryEntry, IndicatorKey, Indicators, MeasureId, PlaceId, Situation } from "./types";
 
-/** Wave 1 is the handcrafted season; later waves visit every baked place once, in an order that changes per wave. */
+/**
+ * Wave 1 is the handcrafted season; later waves visit every baked place once, in an order that changes per wave,
+ * starting at the place of the wave's handcrafted opener when it has one.
+ */
 export function wavePlaces(wave: number): PlaceId[] {
   if (wave <= 1) return SEASON.map((s) => s.placeId);
   const ids = Object.keys(PLACES);
@@ -19,7 +22,8 @@ export function wavePlaces(wave: number): PlaceId[] {
     const j = Math.floor(rand() * (i + 1));
     [ids[i], ids[j]] = [ids[j], ids[i]];
   }
-  return ids;
+  const opener = ROUND_OPENERS[wave]?.placeId;
+  return opener ? [opener, ...ids.filter((id) => id !== opener)] : ids;
 }
 
 export const waveLength = (wave: number) => wavePlaces(wave).length;

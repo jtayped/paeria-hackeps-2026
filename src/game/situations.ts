@@ -89,3 +89,35 @@ export const SEASON: Situation[] = [
     ],
   },
 ];
+
+/** Handcrafted situations that open a later round, keyed by round; the generator writes the rest of it. */
+export const ROUND_OPENERS: Record<number, Situation> = {
+  2: {
+    id: "gats",
+    placeId: "boters",
+    title: "els gats del solar: qui se n'encarrega?",
+    context: "una colònia de gats ha crescut al solar del carrer de boters. alguns veïns els alimenten; altres es queixen de brutícia, de baralles de nit i de males olors. l'ajuntament ha d'intervenir.",
+    raisedBy: ["montse", "dolors"],
+    involved: ["dolors", "montse", "nuria", "roser"],
+    timeOfDay: "day",
+    options: [
+      option("gats-1", "retirar els gats i traslladar-los", ["cats_removed"]),
+      option("gats-2", "controlar la colònia amb captura, esterilització i retorn", ["cats_cer"]),
+      option("gats-3", "que se n'encarreguin els voluntaris, sense cost per a l'ajuntament", ["cats_volunteers"]),
+    ],
+  },
+  3: {
+    id: "solar",
+    placeId: "boters",
+    title: "què fem amb el solar?",
+    context: "fa anys que el solar de boters és formigó buit darrere unes pilones. mentre no s'hi construeixen habitatges, l'ajuntament li vol donar un ús.",
+    raisedBy: ["roser"],
+    involved: ["nuria", "roser", "pol", "montse"],
+    timeOfDay: "day",
+    options: [
+      option("solar-1", "horts urbans amb l'associació de veïns", ["lot_garden"]),
+      option("solar-2", "un parc tancat per a gossos", ["lot_dog_park"]),
+      option("solar-3", "un espai per a joves, amb bancs, una taula de ping-pong i una cistella", ["lot_youth_space"]),
+    ],
+  },
+};

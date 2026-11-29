@@ -90,6 +90,18 @@ export const MEASURES: Catalogue = {
   }),
   kids_zone: m("zona infantil tancada", 14, "fence", { inclusio: 4, seguretat: 3, activitat: 3 }),
   square_redesign: m("plaça redissenyada amb espais per a cada edat", 26, "bench", { inclusio: 10, activitat: 6, soroll: 2 }),
+  cats_removed: m("retirada i trasllat de la colònia de gats", 12, "none", { neteja: 6, soroll: -2 }, {
+    replaces: ["cats_cer", "cats_volunteers"],
+    caveat: "la llei de benestar animal demana gestionar les colònies amb captura, esterilització i retorn; traslladar-les és l'excepció",
+  }),
+  cats_cer: m("colònia controlada amb captura, esterilització i retorn", 14, "none", { neteja: 3, soroll: -2, inclusio: 2 }, {
+    upkeep: 3,
+    replaces: ["cats_removed", "cats_volunteers"],
+  }),
+  cats_volunteers: m("colònia a càrrec de voluntaris", 3, "none", { neteja: -2, inclusio: 2 }, { replaces: ["cats_removed", "cats_cer"] }),
+  lot_garden: m("horts urbans al solar", 20, "planter", { neteja: 8, inclusio: 5, activitat: 4 }, { replaces: ["lot_dog_park", "lot_youth_space"] }),
+  lot_dog_park: m("parc per a gossos al solar", 20, "fence", { activitat: 6, inclusio: 2, soroll: 3, neteja: -2 }, { replaces: ["lot_garden", "lot_youth_space"] }),
+  lot_youth_space: m("espai per a joves al solar", 22, "bench", { activitat: 10, inclusio: 8, soroll: 6 }, { replaces: ["lot_garden", "lot_dog_park"] }),
   cleanup_day: m("jornada de neteja amb joves i veïns", 3, "bin", { neteja: 8, inclusio: 3 }),
   benches: m("bancs nous", 6, "bench", { inclusio: 5, activitat: 3 }),
   shade: m("ombra", 10, "planter", { inclusio: 5, activitat: 2 }),

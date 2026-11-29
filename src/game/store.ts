@@ -6,7 +6,7 @@ import fallbacks from "./fallbacks.json";
 import { priceMeasures } from "./measures";
 import { applyPending, applyResult, initialCity, sanitize } from "./rules";
 import type { RawReactionResult, Report } from "./schema";
-import { SEASON } from "./situations";
+import { ROUND_OPENERS, SEASON } from "./situations";
 import { CITIZEN_IDS } from "./types";
 import type { CityState, Decision, Estimate, ReactionResult, Situation, TimeOfDay } from "./types";
 import { needsNight, startWave, waveLength, wavePlaces } from "./waves";
@@ -82,9 +82,10 @@ export const useGame = create<GameStore>()(
     (set, get) => {
       /** Starts writing the situation for slot `i` of wave `w`, unless it's handcrafted or already on its way. */
       const request = (w: number, i: number) => {
-        if (w === 1 || queued?.key === slotKey(w, i)) return;
+        if (w === 1 || (i === 0 && ROUND_OPENERS[w]) || queued?.key === slotKey(w, i)) return;
         const { wave, situations, city, waveStart } = get();
-        const pastTitles = [...new Set([...SEASON.map((s) => s.title), ...city.history.map((h) => h.title)])];
+        const handcrafted = [...SEASON, ...Object.values(ROUND_OPENERS)].map((s) => s.title);
+        const pastTitles = [...new Set([...handcrafted, ...city.history.map((h) => h.title)])];
         const night = needsNight(w, i, w === wave ? situations : []);
         const promise = fetchSituation({ wave: w, placeId: wavePlaces(w)[i], cast: [...CITIZEN_IDS], night, pastTitles, fullFrom: waveStart.history.length, city });
         promise.catch(() => {});
@@ -210,7 +211,8 @@ export const useGame = create<GameStore>()(
         anotherWave: () => {
           // The new wave's report counts from before time passed, so it shows what the built measures kept doing.
           const before = get().city;
-          set({ wave: get().wave + 1, situations: [], city: startWave(before), waveStart: before, previousCity: null });
+          const wave = get().wave + 1;
+          set({ wave, situations: ROUND_OPENERS[wave] ? [ROUND_OPENERS[wave]] : [], city: startWave(before), waveStart: before, previousCity: null });
           void advance(0);
         },
 
@@ -238,7 +240,7 @@ export const useGame = create<GameStore>()(
     {
       name: "ciutat-compartida-run",
       // bump when the cast, the season or the shape of the city changes: older saves lack what the code expects
-      version: 5,
+      version: 6,
       // The dev view previews situations freely; it must never overwrite a player's saved run.
       storage: createJSONStorage(() => (useDev.getState().enabled ? sessionStorage : localStorage)),
       partialize: (s) => ({
