@@ -6,6 +6,9 @@ import { wavePlaces } from "@/game/waves";
 import { cn } from "@/lib/utils";
 import { useCompact } from "./use-compact";
 
+/** Convivència this low gets a teasing line: a true 0 almost never happens, since it needs every citizen furious. */
+const ROCK_BOTTOM = 5;
+
 export function Hud({ ref }: { ref: Ref<HTMLElement> }) {
   const sceneIndex = useGame((s) => s.sceneIndex);
   const phase = useGame((s) => s.phase);
@@ -40,6 +43,11 @@ export function Hud({ ref }: { ref: Ref<HTMLElement> }) {
         <div className="bg-border h-1 overflow-hidden rounded-full" role="meter" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100} aria-label="convivència">
           <div className="bg-primary h-full rounded-full transition-[width] duration-1000 ease-out" style={{ width: `${score}%` }} />
         </div>
+        {score <= ROCK_BOTTOM && (
+          <p role="status" className="text-muted-foreground text-xs leading-snug">
+            potser millor que només siguis alcalde dels sims.
+          </p>
+        )}
       </div>
     </header>
   );
