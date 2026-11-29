@@ -5,6 +5,7 @@ import { cn } from "./lib/utils";
 import { CityScene } from "./scene/CityScene";
 import { CitizenStrip } from "./ui/citizen-strip";
 import { Hud } from "./ui/hud";
+import { KeyHint } from "./ui/key-hint";
 import { Menu } from "./ui/menu";
 import { Report } from "./ui/report";
 import { SituationPanel } from "./ui/situation-panel";
@@ -28,6 +29,7 @@ function Overlay() {
   return (
     <div className="pointer-events-none fixed inset-0 flex flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       <Hud ref={hud} />
+      <KeyHint />
       <main
         className={cn(
           "flex min-h-0 flex-1 items-end p-4 pt-0 sm:items-start sm:px-6 sm:pb-6 [&>*]:pointer-events-auto",

@@ -8,6 +8,7 @@ import { terrainAt } from "@/game/terrain";
 import { angleTo } from "./citizen-pose";
 import { env, reducedMotion } from "./env";
 import { idleSeconds } from "./idle";
+import { useKeyboardMove } from "./keyboard-move";
 import { useGame } from "@/game/store";
 import { followNear, sceneUniforms } from "./materials";
 import { DEFAULT_VIEW, liftedPolar, type SituationView } from "./spots";
@@ -92,6 +93,8 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
       env.focus = null;
     };
   }, [terrain]);
+
+  useKeyboardMove(ref, !overview);
 
   useFrame((_, dt) => {
     const c = ref.current;

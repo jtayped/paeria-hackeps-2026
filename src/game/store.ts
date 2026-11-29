@@ -44,6 +44,9 @@ interface GameStore {
   /** View state set by the overlay, so the camera can frame the citizens in the part of the screen left free. */
   inset: Inset;
   setInset: (inset: Inset) => void;
+  /** The player has moved the camera with the keyboard this session; the controls hint goes away. */
+  keyboardMoved: boolean;
+  setKeyboardMoved: () => void;
   situation: () => Situation;
   hasSavedRun: () => boolean;
   start: () => void;
@@ -128,6 +131,8 @@ export const useGame = create<GameStore>()(
         ...freshRun(),
         timeOfDay: SEASON[0].timeOfDay,
         inset: { top: 0, left: 0, bottom: 0 },
+        keyboardMoved: false,
+        setKeyboardMoved: () => set({ keyboardMoved: true }),
         setInset: (inset) => {
           const c = get().inset;
           if (c.top !== inset.top || c.left !== inset.left || c.bottom !== inset.bottom) set({ inset });
