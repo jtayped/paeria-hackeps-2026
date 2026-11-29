@@ -8,7 +8,7 @@ import { buildIsland } from "./island";
 import { islandReach, type Lobe } from "./island-lobe";
 import { clearOf, lobesOf, obstacles, placeLandmarks, sceneCircle, withLobes, withoutReplaced, type Circle, type PlacedLandmark } from "./landmarks/layout";
 import { placeLamps, type LampSpot } from "./Lamps";
-import { ANCHORS, bestAzimuth, findSpots, inSight, situationView, type SituationView } from "./spots";
+import { ANCHORS, bestAzimuth, circleAround, findSpots, inSight, orbitArc, situationView, type SituationView } from "./spots";
 import { placeTrees, type TreeSpot } from "./Trees";
 import { walkways } from "./Walkers";
 
@@ -28,6 +28,8 @@ export interface PlaceLayout {
   ways: Vec2[][];
   lamps: LampSpot[];
   azimuth: number;
+  /** How far the idle camera swings either side of `azimuth`, keeping the citizens in sight. */
+  orbit: [number, number];
   view: SituationView;
   /** What the overview frames: the island, and the landmarks that stand outside it. */
   overview: Circle;
@@ -49,8 +51,9 @@ export function layoutPlace(placeId: string, baked: SceneGeometry): PlaceLayout 
   const anchor = ANCHORS[placeId] ?? [0, 0];
   const view = situationView(placeId);
   const azimuth = view.azimuth ?? bestAzimuth(foot, anchor, view.polar, 0.45);
-  const spotsAll = findSpots(geom, 7, foot, anchor, (x, z) => inSight(foot, x, z, azimuth, view.polar));
-  const spots = spotsAll.slice(0, 4);
+  const visible = (x: number, z: number) => inSight(foot, x, z, azimuth, view.polar);
+  const spotsAll = findSpots(geom, 7, foot, anchor, visible);
+  const spots = circleAround(geom, foot, spotsAll, 4, visible, seedOf(placeId));
   const center: Vec2 = [spots.reduce((s, p) => s + p[0], 0) / spots.length, spots.reduce((s, p) => s + p[1], 0) / spots.length];
   const layout: PlaceLayout = {
     geom,
@@ -60,11 +63,12 @@ export function layoutPlace(placeId: string, baked: SceneGeometry): PlaceLayout 
     island: buildIsland(geom, reach),
     reach,
     spots,
-    flocks: spotsAll.slice(4),
+    flocks: spotsAll.slice(4).filter((p) => Math.hypot(p[0] - center[0], p[1] - center[1]) > 9),
     trees: [...placeTrees(geom, foot, placeId), ...lobeTrees(lobes, foot)].filter((t) => Math.hypot(center[0] - t.p[0], center[1] - t.p[1]) > 16 && spots.every((p) => Math.hypot(p[0] - t.p[0], p[1] - t.p[1]) > 9)),
     ways: clearOf(walkways(geom), landmarks),
     lamps: placeLamps(geom, foot, spots),
     azimuth,
+    orbit: orbitArc(foot, spots, azimuth, view.polar),
     view,
     overview: sceneCircle(reach),
     foot,
@@ -73,6 +77,9 @@ export function layoutPlace(placeId: string, baked: SceneGeometry): PlaceLayout 
   cache.set(placeId, layout);
   return layout;
 }
+
+/** A number in [0, 1) that stays the same for a place. */
+const seedOf = (placeId: string) => [...placeId].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7) / 9973;
 
 /** The trees the lobes carry past the island's rim, sized and tinted from their order so they stay the same each time. */
 const lobeTrees = (lobes: Lobe[], foot: Footprints): TreeSpot[] =>

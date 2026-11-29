@@ -6,6 +6,8 @@ export const env = {
   camDistance: 0,
   focus: null as ((p: Vec2) => void) | null,
   scatter: null as ((p: Vec2) => void) | null,
+  /** Where the citizen speaking after a decision stands, for the camera to lean toward; null when nobody is speaking. */
+  speaker: null as Vec2 | null,
 };
 
 export const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -129,7 +129,7 @@ function Place() {
           <DevTools placeId={placeId} layout={d} />
         </Suspense>
       ) : (
-        <CameraRig placeId={placeId} spots={d.spots} radius={R} azimuth={d.azimuth} view={d.view} frame={d.overview} terrain={terrain} />
+        <CameraRig placeId={placeId} spots={d.spots} radius={R} azimuth={d.azimuth} orbit={d.orbit} view={d.view} frame={d.overview} terrain={terrain} />
       )}
     </>
   );

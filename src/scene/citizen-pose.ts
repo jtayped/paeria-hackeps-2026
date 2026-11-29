@@ -16,26 +16,40 @@ export interface PoseInput {
   /** 0 with reduced motion, 1 otherwise. */
   motion: number;
   toCam: number;
+  /** Toward the middle of the group's circle. */
   toCenter: number;
+  /** This citizen holds the floor. */
+  talking: boolean;
+  /** Toward whoever else holds the floor; null when nobody else does. */
+  toTalker: number | null;
 }
 
-/** Where a citizen faces. */
-export function targetYaw({ mood, phase, t, open, toCam, toCenter }: PoseInput): number {
-  let yaw = toCam;
-  if (phase === "waiting") yaw = toCenter;
-  if (phase === "menu" || phase === "report") yaw = toCam + Math.sin(t * 0.3) * 0.6;
-  if (mood === "annoyed" && !open) yaw = toCam + 1.9;
-  if (mood === "uneasy" && !open) yaw = toCam + Math.sin(t * 0.9) * 0.5;
+/** Where a citizen faces: into the group, turned partly toward whoever talks, the mood played to the group. */
+export function targetYaw({ mood, t, open, toCam, toCenter, talking, toTalker, motion: m }: PoseInput): number {
+  if (open) return toCam;
+  let yaw = toCenter + Math.sin(t * 0.23) * 0.08 * m;
+  if (toTalker !== null) yaw += angleTo(toCenter, toTalker) * 0.6;
+  if (talking) return yaw;
+  if (mood === "annoyed") yaw = toCenter + 1.9;
+  if (mood === "uneasy") yaw += Math.sin(t * 0.9) * 0.5 * m;
   return yaw;
 }
 
+/** A listener's nod: two short dips of the head every eight seconds or so, 0 the rest of the time. */
+const nodAt = (t: number) => {
+  const p = (t * 0.12) % 1;
+  return p < 0.1 ? (1 - Math.cos((p / 0.1) * Math.PI * 4)) * 0.09 : 0;
+};
+
 /** Body language for a mood. Arm angles are [x (forward), z (outward)] for the left and right arm. */
-export function pose({ mood, phase, t, seated, open, motion: m }: PoseInput) {
+export function pose({ mood, phase, t, seated, open, talking, motion: m }: PoseInput) {
   let hop = 0;
   let lean = 0;
-  let sway = 0;
-  let roll = 0;
+  // weight shifting from foot to foot
+  let sway = seated ? 0 : Math.sin(t * 0.5) * 0.035 * m;
+  let roll = seated ? 0 : Math.sin(t * 0.5) * 0.025 * m;
   let headYaw = Math.sin(t * 0.4) * 0.15;
+  let nod = talking ? Math.sin(t * 3.1) * 0.05 * m : nodAt(t) * m;
   let aL: [number, number] = seated ? [-0.55, -0.15] : [0, -0.08];
   let aR: [number, number] = seated ? [-0.55, 0.15] : [0, 0.08];
 
@@ -53,6 +67,7 @@ export function pose({ mood, phase, t, seated, open, motion: m }: PoseInput) {
       break;
     case "neutral":
       headYaw = 0;
+      sway = roll = 0;
       break;
     case "uneasy":
       sway = Math.sin(t * 1.7) * 0.1 * m;
@@ -74,7 +89,9 @@ export function pose({ mood, phase, t, seated, open, motion: m }: PoseInput) {
     default:
       if (phase === "waiting") headYaw = Math.sin(t * 0.8) * 0.35 * m;
   }
-  if (open) headYaw = 0;
+  // the talker talks with a hand, unless the mood already moves both arms
+  if (talking && mood !== "angry" && mood !== "delighted") aR = [-0.95 + Math.sin(t * 2.6) * 0.35 * m, 0.3 + Math.sin(t * 1.3) * 0.15 * m];
+  if (open) headYaw = nod = 0;
   if (open && mood === "angry") lean = 0.28;
-  return { hop, lean, sway, roll, headYaw, aL, aR };
+  return { hop, lean, sway, roll, headYaw, nod, aL, aR };
 }
