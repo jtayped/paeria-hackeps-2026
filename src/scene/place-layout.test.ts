@@ -63,7 +63,7 @@ describe.each(Object.keys(PLACES))("%s", (id) => {
     }
   });
 
-  test("the idle camera has room to swing round the group", () => {
+  test("the waiting camera has room to swing round the group", () => {
     expect(layout.orbit[1] - layout.orbit[0]).toBeGreaterThan(0.2);
   });
 
