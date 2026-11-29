@@ -8,7 +8,7 @@ import { buildIsland } from "./island";
 import { islandReach, type Lobe } from "./island-lobe";
 import { clearOf, lobesOf, obstacles, placeLandmarks, sceneCircle, withLobes, withoutReplaced, type Circle, type PlacedLandmark } from "./landmarks/layout";
 import { placeLamps, type LampSpot } from "./Lamps";
-import { ANCHORS, bestAzimuth, circleAround, findSpots, inSight, orbitArc, situationView, type SituationView } from "./spots";
+import { ANCHORS, bestAzimuth, circleAround, findSpots, inSight, situationView, type SituationView } from "./spots";
 import { placeTrees, type TreeSpot } from "./Trees";
 import { walkways } from "./Walkers";
 
@@ -28,8 +28,6 @@ export interface PlaceLayout {
   ways: Vec2[][];
   lamps: LampSpot[];
   azimuth: number;
-  /** How far the camera swings while reactions load either side of `azimuth`, keeping the citizens in sight. */
-  orbit: [number, number];
   view: SituationView;
   /** What the overview frames: the island, and the landmarks that stand outside it. */
   overview: Circle;
@@ -68,7 +66,6 @@ export function layoutPlace(placeId: string, baked: SceneGeometry): PlaceLayout 
     ways: clearOf(walkways(geom), landmarks),
     lamps: placeLamps(geom, foot, spots),
     azimuth,
-    orbit: orbitArc(foot, spots, azimuth, view.polar),
     view,
     overview: sceneCircle(reach),
     foot,

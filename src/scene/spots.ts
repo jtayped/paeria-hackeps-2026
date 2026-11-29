@@ -55,15 +55,6 @@ export function inSight(foot: Footprints, x: number, z: number, azimuth: number,
   return true;
 }
 
-/** How far the camera may swing either side of `azimuth`, up to `max` radians each way, with the whole group still in sight: [left, right] offsets. */
-export function orbitArc(foot: Footprints, spots: Vec2[], azimuth: number, polar: number, max = 0.6): [number, number] {
-  const clear = (off: number) => spots.every(([x, z]) => inSight(foot, x, z, azimuth + off, polar));
-  let [lo, hi] = [0, 0];
-  while (lo > -max && clear(lo - 0.05)) lo -= 0.05;
-  while (hi < max && clear(hi + 0.05)) hi += 0.05;
-  return [lo, hi];
-}
-
 /**
  * Camera azimuth (camera-controls convention: 0 looks from +z toward -z) that keeps buildings
  * out of the line of sight to `target`, preferring angles near `preferred`.
