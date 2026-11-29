@@ -1,9 +1,10 @@
 import { PerformanceMonitor } from "@react-three/drei";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
-import { lazy, Suspense, use, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Canvas, type ThreeEvent, useFrame } from "@react-three/fiber";
+import { lazy, type ReactNode, Suspense, use, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useDev } from "@/game/dev-view";
 import { PLACES } from "@/game/places";
+import { useSceneStatus } from "@/game/scene-status";
 import { SEASON } from "@/game/situations";
 import { useGame } from "@/game/store";
 import { makeBuildingMaterial } from "./building-material";
@@ -19,12 +20,13 @@ import { makeGroundMaterial } from "./ground";
 import { PlaceLamps } from "./Lamps";
 import { Landmarks } from "./landmarks/Landmarks";
 import { LotBuilds } from "./landmarks/LotBuilds";
-import { DAY_SKY, Lighting } from "./Lighting";
+import { DAY_SKY, DAY_SKY_LOW, Lighting } from "./Lighting";
 import { sceneUniforms, setOutline, softToon } from "./materials";
 import { PALETTE } from "./palette";
 import { Pigeons } from "./Pigeons";
 import { layoutPlace } from "./place-layout";
 import { quality, TOP_QUALITY } from "./quality";
+import { SceneBoundary } from "./SceneBoundary";
 import { placeTerrace, Terrace } from "./Terrace";
 import { Trees } from "./Trees";
 import { Walkers } from "./Walkers";
@@ -44,26 +46,31 @@ export function CityScene() {
   const [step, setStep] = useState(TOP_QUALITY);
   const q = quality(step, window.devicePixelRatio);
   return (
-    <div className="fixed inset-0 -z-10" aria-hidden>
-      <Canvas
-        shadows="percentage"
-        flat
-        dpr={q.dpr}
-        // opaque, so the ink pass's alpha marker on citizens never reaches the page
-        gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
-        camera={{ fov: 20, near: 5, far: 4000, position: [300, 500, 600] }}
-        onCreated={({ scene }) => {
-          scene.background = DAY_SKY.clone();
-          scene.fog = new THREE.Fog(DAY_SKY.clone(), 400, 1200);
-        }}
-      >
-        <PerformanceMonitor onDecline={() => setStep((s) => Math.max(0, s - 1))} onIncline={() => setStep((s) => Math.min(TOP_QUALITY, s + 1))} flipflops={3} onFallback={() => setStep(0)} />
-        <Suspense fallback={null}>
-          <Place />
-        </Suspense>
-        <Lighting />
-        <Effects ao={q.ao} msaa={q.msaa} />
-      </Canvas>
+    // the sky colour shows while the canvas is hidden, so the island fades in over the same sky
+    <div className="fixed inset-0 -z-10" style={{ background: DAY_SKY_LOW }} aria-hidden>
+      <SceneBoundary>
+        <FadeIn>
+          <Canvas
+            shadows="percentage"
+            flat
+            dpr={q.dpr}
+            // opaque, so the ink pass's alpha marker on citizens never reaches the page
+            gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
+            camera={{ fov: 20, near: 5, far: 4000, position: [300, 500, 600] }}
+            onCreated={({ scene }) => {
+              scene.background = DAY_SKY.clone();
+              scene.fog = new THREE.Fog(DAY_SKY.clone(), 400, 1200);
+            }}
+          >
+            <PerformanceMonitor onDecline={() => setStep((s) => Math.max(0, s - 1))} onIncline={() => setStep((s) => Math.min(TOP_QUALITY, s + 1))} flipflops={3} onFallback={() => setStep(0)} />
+            <Suspense fallback={null}>
+              <Place />
+            </Suspense>
+            <Lighting />
+            <Effects ao={q.ao} msaa={q.msaa} />
+          </Canvas>
+        </FadeIn>
+      </SceneBoundary>
     </div>
   );
 }
@@ -88,6 +95,7 @@ function Place() {
 
   return (
     <>
+      <ReadyAfterFrames />
       <Layer id="ground">
         <mesh geometry={d.island} receiveShadow onPointerDown={down}>
           <primitive attach="material-0" object={softToon("#ffffff", { vertexColors: true })} />
@@ -133,4 +141,19 @@ function Place() {
       )}
     </>
   );
+}
+
+/** Hides the scene until it is ready, then fades it in. Only this re-renders when it turns ready, not the canvas inside. */
+function FadeIn({ children }: { children: ReactNode }) {
+  const ready = useSceneStatus((s) => s.status === "ready");
+  return <div className={`absolute inset-0 ${ready ? "opacity-100 transition-opacity duration-700 motion-reduce:transition-none" : "opacity-0"}`}>{children}</div>;
+}
+
+/** Marks the scene ready once the place has drawn two frames, past the first one that compiles its shaders. */
+function ReadyAfterFrames() {
+  const frames = useRef(0);
+  useFrame(() => {
+    if (++frames.current === 3 && useSceneStatus.getState().status === "loading") useSceneStatus.setState({ status: "ready" });
+  });
+  return null;
 }

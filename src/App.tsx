@@ -7,6 +7,7 @@ import { CitizenStrip } from "./ui/citizen-strip";
 import { Hud } from "./ui/hud";
 import { Menu } from "./ui/menu";
 import { Report } from "./ui/report";
+import { SceneLoading } from "./ui/scene-loading";
 import { SituationPanel } from "./ui/situation-panel";
 import { SituationSheet } from "./ui/situation-sheet";
 import { Generating, WaveReport } from "./ui/wave-report";
@@ -58,6 +59,7 @@ export default function App() {
   return (
     <>
       <CityScene />
+      <SceneLoading />
       {useDev.getState().enabled ? (
         <Suspense fallback={null}>
           <DevPanel />
