@@ -1,0 +1,1076 @@
+{
+  "aire-1": {
+    "interpretation": "crear una zona de baixes emissions per restringir els vehicles al centre",
+    "feasible": true,
+    "measures_added": [
+      "low_emission_zone"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "carme",
+        "mood": "delighted",
+        "satisfaction_delta": 2,
+        "quote": "per fi podrem respirar tranquils caminant amb l'arnau, els pulmons ens ho agrairan moltíssim.",
+        "reason": "Viu al carrer Major i tant ella com el seu fill tenen asma, així que la reducció de fums és un alleujament directe."
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "ai, filla, anar al mercat sense tanta fressa ni cotxes que t'envesteixin és una glòria.",
+        "reason": "La disminució de vehicles li permet caminar més tranquil·la i sense tant de soroll al carrer."
+      },
+      {
+        "citizen": "karim",
+        "mood": "annoyed",
+        "satisfaction_delta": -1,
+        "quote": "si costa més arribar al centre, vindran menys clients a dinar i el negoci ho notarà.",
+        "reason": "Té por que limitar l'accés en cotxe redueixi el flux de visitants i la facturació de la terrassa."
+      },
+      {
+        "citizen": "toni",
+        "mood": "angry",
+        "satisfaction_delta": -2,
+        "quote": "i com vol que reparteixi les caixes de fruita, a peu des de la ronda? no pensen en qui treballa.",
+        "reason": "Com a repartidor autònom necessita la furgoneta per servir els comerços del centre i les restriccions li compliquen la feina."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 1
+    },
+    "follow_up": "alguns transportistes descarreguen a corre-cuita abans de l'horari fixat per evitar les càmeres de control.",
+    "follow_up_deltas": {
+      "seguretat": -1,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": 0
+    }
+  },
+  "aire-2": {
+    "interpretation": "renovar la flota municipal i els autobusos sense imposar restriccions als vehicles privats",
+    "feasible": true,
+    "measures_added": [
+      "clean_fleet"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "carme",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "almenys els autobusos no trauran fum negre quan passem cap a l'escola amb l'arnau.",
+        "reason": "agraeix que el transport públic contamini menys davant de casa, tot i que voldria més canvis per l'asma."
+      },
+      {
+        "citizen": "toni",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "per fi una mesura amb cap: renoven els seus vehicles i ens deixen treballar amb la furgoneta.",
+        "reason": "celebra no patir restriccions ni costos nous per poder continuar fent els repartiments al centre."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "si els autobusos fan menys fressa i no puden tant, s'agrairà quan vagi cap al mercat.",
+        "reason": "troba encertat que els autobusos siguin més silenciosos i nets per passejar pel carrer."
+      },
+      {
+        "citizen": "karim",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre la gent pugui continuar venint al centre sense complicacions, per mi està bé.",
+        "reason": "veu amb bons ulls la mesura perquè no frena l'arribada de clients a la zona comercial."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 1
+    },
+    "follow_up": "els nous autobusos elèctrics circulen pel centre reduint el fum visible de les línies urbanes.",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": -1,
+      "neteja": 1
+    }
+  },
+  "aire-3": {
+    "interpretation": "peatge per entrar amb vehicle al centre en hores punta",
+    "feasible": true,
+    "measures_added": [
+      "congestion_charge"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "carme",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "menys fums i menys cotxes a l'hora punta li aniran molt bé als pulmons de l'arnau.",
+        "reason": "La reducció de cotxes i fums a les hores punta beneficia directament la salut i l'asma del seu fill."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "si hi ha menys trànsit es creua més tranquil·la, però no sé si cobrar és la solució.",
+        "reason": "Valora que baixi el trànsit per creuar amb calma, però dubta de la mesura econòmica."
+      },
+      {
+        "citizen": "karim",
+        "mood": "uneasy",
+        "satisfaction_delta": -1,
+        "quote": "si fan pagar per venir al centre, la gent anirà als centres comercials dels afores.",
+        "reason": "Tem que el peatge allunyi els clients que venen de fora i redueixi l'activitat comercial."
+      },
+      {
+        "citizen": "toni",
+        "mood": "angry",
+        "satisfaction_delta": -2,
+        "quote": "ara també hauré de pagar per portar les caixes a les botigues a primera hora? és indignant.",
+        "reason": "Com a repartidor autònom se sent directament perjudicat en la seva feina diària per un cost afegit."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "alguns transportistes i conductors desvien els trajectes cap a carrers perimetrals per esquivar el peatge.",
+    "follow_up_deltas": {
+      "seguretat": -1,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": 0
+    }
+  },
+  "barri-1": {
+    "interpretation": "crear una zona infantil tancada a la plaça",
+    "feasible": true,
+    "measures_added": [
+      "kids_zone"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "carme",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "per fi l'arnau podrà jugar sense perill de patinets ni gossos, un descans.",
+        "reason": "agraeix un recinte protegit per al seu fill petit."
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "així les criatures no prenen mal ni empaiten les pilotes cap als bancs. ben pensat.",
+        "reason": "li agrada veure els nens jugar en un espai delimitat que no interfereixi amb el descans."
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre no ens treguin els bancs als de l'institut per posar la tanca, cap problema.",
+        "reason": "no li molesta la zona de jocs mentre la seva colla conservi espai propi."
+      },
+      {
+        "citizen": "montse",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "ben pensat per a la canalla, però el rebombori a la tarda serà el mateix.",
+        "reason": "veu bé l'espai per a criatures però sap que no reduirà el soroll general."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "les famílies amb criatures petites omplen el recinte cada tarda en sortir d'escola",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 2,
+      "soroll": 1,
+      "neteja": 0
+    }
+  },
+  "barri-2": {
+    "interpretation": "creació d'una zona d'skate i trobada per als joves a la plaça",
+    "feasible": true,
+    "measures_added": [
+      "skate_zone"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "pol",
+        "mood": "delighted",
+        "satisfaction_delta": 3,
+        "quote": "per fi un lloc on patinar tranquils sense que ningú ens empaiti, mola molt.",
+        "reason": "pol celebra tenir un espai dedicat per trobar-se amb els amics i fer skate lliurement."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre no em passin pel damunt de les cames, que facin el que vulguin, pobres nois.",
+        "reason": "roser no hi té res en contra si estan en un racó delimitat i no l'atropellen."
+      },
+      {
+        "citizen": "carme",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "almenys estaran en un lloc concret i no pel mig de les criatures més petites.",
+        "reason": "carme veu bé delimitar l'espai dels patins perquè l'arnau pugui jugar sense tants ensurts."
+      },
+      {
+        "citizen": "montse",
+        "mood": "uneasy",
+        "satisfaction_delta": -1,
+        "quote": "amb els monopatins rodant tot el dia, ja veurem quin descans tenim a la tarda.",
+        "reason": "montse tem el soroll constant dels salts i patins sota les finestres."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els joves de l'institut es concentren al nou espai i deixen els bancs lliures",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 2,
+      "soroll": 2,
+      "neteja": -1
+    }
+  },
+  "barri-3": {
+    "interpretation": "redisseny de la plaça amb zones diferenciades per a cada edat",
+    "feasible": true,
+    "measures_added": [
+      "square_redesign"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "pol",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "per fi tindrem un espai propi on seure a la tarda sense que ens mirin malament.",
+        "reason": "tindran una zona per reunir-se sense sentir que molesten tothom."
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "si tenim bancs tranquils per xerrar a l'ombra sense pilotes pel mig, ja em sembla ben pensat.",
+        "reason": "veu amb bons ulls un lloc més còmode i adaptat per a la gent gran."
+      },
+      {
+        "citizen": "carme",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "que l'arnau tingui el seu espai de joc separat està bé, mentre no s'hi barregin altres coses.",
+        "reason": "valora que els nens tinguin el seu racó, tot i mantenir la cautela."
+      },
+      {
+        "citizen": "montse",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "molt bonic sobre el paper, però si la plaça s'omple més de gent, a veure com dormim.",
+        "reason": "tem que tanta activitat nova acabi portant més xivarri sota els balcons."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 1,
+      "soroll": 1,
+      "neteja": 0
+    },
+    "follow_up": "les famílies i els adolescents comencen a repartir-se els nous espais de la plaça",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 2,
+      "activitat": 2,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "exams-1": {
+    "interpretation": "ampliar l'horari de la biblioteca del campus fins a les dues de la matinada durant el període d'exàmens",
+    "feasible": true,
+    "measures_added": [
+      "study_late"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "joel",
+        "mood": "delighted",
+        "satisfaction_delta": 3,
+        "quote": "per fi podrem acabar les pràctiques amb wifi i endolls sense haver de congelar-nos a la plaça.",
+        "reason": "estudiar a dins amb bona connexió i sense passar fred a la nit li resol les setmanes d'exàmens."
+      },
+      {
+        "citizen": "maria",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "s'agraeix molt tenir un lloc tranquil i amb llum per estudiar sense dependre de la bateria del portàtil.",
+        "reason": "valora la comoditat i la tranquil·litat de tenir la biblioteca oberta per preparar les entregues."
+      },
+      {
+        "citizen": "laia",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "que hi hagi estudiants entrant i sortint dona vida a la zona i fa menys respecte tornar a casa.",
+        "reason": "trobar moviment i gent jove pel campus a la nit li transmet més seguretat en els seus trajectes."
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "a mi m'és igual la biblioteca, però almenys no fan fora la penya de la plaça.",
+        "reason": "la mesura no l'afecta directament, però celebra que no es tanqui l'espai públic ni es facin fora els estudiants."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "desenes d'estudiants omplen les aules d'estudi fins a la matinada i surten en grup cap als ponts del riu",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 0,
+      "activitat": 1,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "exams-2": {
+    "interpretation": "instal·lar bancs nous i millorar l'enllumenat a la plaça del campus",
+    "feasible": true,
+    "measures_added": [
+      "benches",
+      "lighting"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "maria",
+        "mood": "delighted",
+        "satisfaction_delta": 2,
+        "quote": "amb aquesta llum farem els treballs molt més tranquils i tornar a casa fa menys respecte.",
+        "reason": "La il·luminació millora clarament la percepció de seguretat en sortir tard i permet estudiar millor a la plaça."
+      },
+      {
+        "citizen": "joel",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "almenys ara tindrem on seure sense quedar-nos a les fosques abans dels exàmens.",
+        "reason": "Aprecia tenir espai per seure a la plaça i llum per repassar apunts amb el portàtil."
+      },
+      {
+        "citizen": "laia",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "passar a la vora del riu amb el carrer ben il·luminat fa una altra impressió en sortir de guàrdia.",
+        "reason": "Més llum i presència d'estudiants fan el trajecte nocturn molt més segur."
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "bé, més llocs per seure a la fresca sense que ningú ens digui res.",
+        "reason": "Troba bé els bancs nous, tot i que no és la seva zona habitual."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "grups d'estudiants s'organitzen a les nits per fer treballs a la plaça il·luminada.",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 0,
+      "activitat": 2,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "exams-3": {
+    "interpretation": "tancar l'accés a la plaça del campus durant la nit",
+    "feasible": true,
+    "measures_added": [
+      "campus_closed_night"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "laia",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "si està tancat potser hi ha menys enrenou, però els camins del voltant continuen sent foscos.",
+        "reason": "aprecia que es vulgui controlar la zona, però el seu problema principal és tornar de nit per zones fosques."
+      },
+      {
+        "citizen": "maria",
+        "mood": "uneasy",
+        "satisfaction_delta": 0,
+        "quote": "ja no podrem acabar els treballs a la fresca, haurem de tornar abans cap al pis.",
+        "reason": "li sap greu perdre l'espai per estudiar a la nit, tot i que entén que la zona era solitària."
+      },
+      {
+        "citizen": "pol",
+        "mood": "annoyed",
+        "satisfaction_delta": 0,
+        "quote": "quin pal, un altre lloc públic tancat amb pany i clau perquè ningú hi pugui estar.",
+        "reason": "veu com es redueixen els espais lliures per passar l'estona a la ciutat sense pagar."
+      },
+      {
+        "citizen": "joel",
+        "mood": "angry",
+        "satisfaction_delta": -1,
+        "quote": "en plens exàmens ens tanqueu la plaça en lloc d'obrir la biblioteca més hores? és absurd.",
+        "reason": "troba intolerable que es tanqui l'espai d'estudi en lloc de donar solucions per preparar els exàmens."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els estudiants es concentren als bancs del passeig del riu per acabar els treballs de nit.",
+    "follow_up_deltas": {
+      "seguretat": -1,
+      "inclusio": 0,
+      "activitat": 1,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "gossos-1": {
+    "interpretation": "obligació de portar tots els gossos lligats als parcs municipals",
+    "feasible": true,
+    "measures_added": [
+      "dogs_leashed"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "carme",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "per fi podrem passejar amb l'arnau sense patir que un gos gros el pugui tirar a terra.",
+        "reason": "li dona tranquil·litat quan surt amb el seu fill pel parc"
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "mare de déu, aniré més tranquil·la amb el carret; abans se'm tiraven a sobre i m'espantava.",
+        "reason": "té por de caure si un gos se li acosta corrent"
+      },
+      {
+        "citizen": "laia",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "quan creuo el parc de nit o a primera hora, saber que no hi haurà gossos solts s'agraeix.",
+        "reason": "troba que el parc serà més previsible i segur en hores intempestives"
+      },
+      {
+        "citizen": "nuria",
+        "mood": "angry",
+        "satisfaction_delta": -2,
+        "quote": "és injustíssim, per quatre incívics la tula ara no podrà ni córrer cinc minuts al dia.",
+        "reason": "considera que castiguen tots els propietaris sense oferir cap alternativa"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 1
+    },
+    "follow_up": "alguns amos deslliguen els gossos d'amagat a les zones més fosques del parc",
+    "follow_up_deltas": {
+      "seguretat": -1,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": -1
+    }
+  },
+  "gossos-2": {
+    "interpretation": "creació d'una gran zona tancada per a gossos al parc dels camps elisis",
+    "feasible": true,
+    "measures_added": [
+      "dog_area"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "nuria",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "per fi la tula podrà córrer lliure sense que ningú ens miri malament.",
+        "reason": "disposa d'un espai segur i acotat per als gossos sense conflictes amb la resta d'usuaris."
+      },
+      {
+        "citizen": "laia",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "si el parc té activitat i està ordenat, fa molt més goig de passar-hi.",
+        "reason": "veu de bon ull que el parc mantingui vida i activitat organitzada."
+      },
+      {
+        "citizen": "carme",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "si es queden dins la tanca, l'arnau podrà jugar més tranquil pel parc.",
+        "reason": "valora que el nen no s'espanti, tot i que espera que tothom respecti la tanca."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre no surtin corrents quan passo pel camí, ja em sembla bé.",
+        "reason": "espera poder passejar tranquil·la sense ensopegar ni espantar-se amb els animals."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els propietaris de gossos es concentren al nou espai i la resta del parc queda més buida de corredisses.",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "gossos-3": {
+    "interpretation": "establir franges horàries per portar els gossos deslligats al parc",
+    "feasible": true,
+    "measures_added": [
+      "dog_hours"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "nuria",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "almenys la tula podrà córrer una estona al dia sense por de multes.",
+        "reason": "agraeix mantenir hores per córrer, tot i preferir més llibertat."
+      },
+      {
+        "citizen": "laia",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "si al matí d'hora hi ha gent amb gossos, el camí fa menys respecte.",
+        "reason": "veu positiu que hi hagi presència de veïns d'hora al parc."
+      },
+      {
+        "citizen": "carme",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "hauré de vigilar el rellotge abans de baixar amb el nen al parc.",
+        "reason": "haurà d'estar pendent dels horaris per no coincidir amb els gossos."
+      },
+      {
+        "citizen": "roser",
+        "mood": "uneasy",
+        "satisfaction_delta": -1,
+        "quote": "jo surto a passejar d'hora, i a aquesta hora encara me'n vindrà algun a sobre.",
+        "reason": "té por de trobar gossos corrent durant els seus passejos de bon matí."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "alguns amos allarguen les franges i sorgeixen discussions sobre els horaris permesos.",
+    "follow_up_deltas": {
+      "seguretat": -1,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": 0
+    }
+  },
+  "no-fer-res": {
+    "interpretation": "l'ajuntament decideix no fer res de moment i deixar les coses com estan",
+    "feasible": true,
+    "measures_added": [],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "montse",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "doncs res, a esperar que s'arregli sol. ja us ho tornaré a dir quan no pugui dormir.",
+        "reason": "Li sap greu que l'ajuntament no faci res, però almenys no empitjora."
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "bé, si no toqueu res, nosaltres seguirem fent el mateix.",
+        "reason": "Prefereix que no canviï res a que li prohibeixin coses."
+      },
+      {
+        "citizen": "karim",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "almenys no em canvien les normes a mitja temporada. però el problema hi és.",
+        "reason": "Tranquil perquè res no canvia, però veu que el problema continua."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "a la meva edat ja n'he vist moltes, d'aquestes. ja ho arreglaran, diuen.",
+        "reason": "Desconfiada; creu que l'ajuntament deixa córrer les coses."
+      },
+      {
+        "citizen": "jordi",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "si no feu res, jo continuaré trobant-me els mateixos obstacles cada dia.",
+        "reason": "Decebut perquè els problemes d'accessibilitat queden igual."
+      },
+      {
+        "citizen": "laia",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "de moment tornaré a casa com sempre, amb les claus a la mà.",
+        "reason": "Esperava algun canvi i no n'hi ha cap."
+      },
+      {
+        "citizen": "joel",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "doncs ens ho haurem de muntar nosaltres, com sempre.",
+        "reason": "Indiferent; no espera gaire de l'ajuntament."
+      },
+      {
+        "citizen": "maria",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "una mica decebedor, però almenys no ho feu pitjor.",
+        "reason": "Lleugerament decebuda, però prefereix això a una mala decisió."
+      },
+      {
+        "citizen": "nuria",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "bé, la tula seguirà corrent on pugui. però algun dia algú s'enfadarà de debò.",
+        "reason": "Li va bé que no hi hagi prohibicions, però sap que el conflicte continua."
+      },
+      {
+        "citizen": "carme",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "doncs l'arnau i jo continuarem igual. ja m'ho esperava.",
+        "reason": "Esperava algun canvi per a les criatures i no n'hi ha cap."
+      },
+      {
+        "citizen": "toni",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "mentre no em toquin la furgoneta, jo a treballar. però això no s'arregla sol.",
+        "reason": "Alleujat perquè no canvien les normes, però veu que el problema hi és."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": null,
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    }
+  },
+  "vins-1": {
+    "interpretation": "controls de soroll estrictes i sancions més dures per als locals nocturns",
+    "feasible": true,
+    "measures_added": [
+      "strict_controls"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "maria",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "per fi podrem dormir i estudiar sense el retruny dels baixos tota la nit.",
+        "reason": "necessita descansar i concentrar-se per als exàmens sense el soroll constant del carrer"
+      },
+      {
+        "citizen": "joel",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre puguem sortir a fer una copa sense que sembli un funeral, cap problema.",
+        "reason": "li agrada la vida nocturna de la zona però entén que el descans és important abans dels exàmens"
+      },
+      {
+        "citizen": "laia",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "menys xivarri està bé per descansar, però no vull carrers buits quan torno de nit.",
+        "reason": "valora el silenci per dormir després del torn de nit però tem que la zona es quedi deserta"
+      },
+      {
+        "citizen": "karim",
+        "mood": "annoyed",
+        "satisfaction_delta": -1,
+        "quote": "sancions a tothom per culpa d'un sol local. sempre paguem els mateixos.",
+        "reason": "veu les sancions i inspeccions com una amenaça econòmica per a tots els negocis d'hostaleria"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": -4,
+      "neteja": 0
+    },
+    "follow_up": "els locals abaixen la música a mitjanit i la clientela es desplaça cap a altres places",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": -2,
+      "soroll": -2,
+      "neteja": 1
+    }
+  },
+  "vins-2": {
+    "interpretation": "mediació entre els veïns, el local i l'ajuntament",
+    "feasible": true,
+    "measures_added": [
+      "mediation"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "maria",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "asseure's a parlar sempre ajuda, a veure si podem descansar una mica millor les nits de festa.",
+        "reason": "agraeix que s'intenti resoldre el conflicte per poder dormir millor a prop de casa."
+      },
+      {
+        "citizen": "joel",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "trobar un punt mitjà està bé, no cal tancar res si es respecta el descans.",
+        "reason": "troba assenyat negociar sense carregar-se la vida nocturna del barri."
+      },
+      {
+        "citizen": "karim",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "parlar és el millor camí abans d'imposar restriccions a cegues als negocis.",
+        "reason": "veu positiu el diàleg davant de possibles sancions directes als locals."
+      },
+      {
+        "citizen": "laia",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre els carrers continuïn sent segurs de tornada a casa, em sembla correcte.",
+        "reason": "no li canvia gaire el seu dia a dia, mentre no afecti la seguretat del carrer."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els veïns i l'amo del local acorden mesures d'insonorització i baixar el volum a mitjanit",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": -2,
+      "neteja": 0
+    }
+  },
+  "vins-3": {
+    "interpretation": "establir un període de prova amb compromisos i seguiment per avaluar el soroll del local",
+    "feasible": true,
+    "measures_added": [
+      "trial_period"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "joel",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "trobo bé donar una oportunitat abans de multar directament, a veure si podem estudiar i dormir.",
+        "reason": "li sembla una solució assenyada que dona marge per descansar sense matar l'ambient."
+      },
+      {
+        "citizen": "maria",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "si fan seguiment de veritat, potser aconseguirem descansar sense tancar cap negoci.",
+        "reason": "espera que el control permeti compatibilitzar la vida veïnal amb l'activitat del barri."
+      },
+      {
+        "citizen": "karim",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "és just donar marge per adaptar-se; tancar per quatre queixes mai és la sortida.",
+        "reason": "valora que no es criminalitzi l'hostaleria ni s'imposin sancions dràstiques d'entrada."
+      },
+      {
+        "citizen": "laia",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre hi hagi gent al carrer i no es generin conflictes, a mi ja em va bé.",
+        "reason": "no li canvia gaire el pas de tornada de la feina mentre els carrers es mantinguin vius i segurs."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "el local modera el volum exterior per evitar queixes durant les primeres setmanes",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": -2,
+      "neteja": 0
+    }
+  },
+  "vorera-1": {
+    "interpretation": "reduir les terrasses per garantir un pas lliure d'un metre i vuitanta a la vorera",
+    "feasible": true,
+    "measures_added": [
+      "terrace_setback"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "jordi",
+        "mood": "delighted",
+        "satisfaction_delta": 0,
+        "quote": "per fi podré passar sense haver de demanar permís a cada taula o fer giragonses.",
+        "reason": "disposar d'un metre vuitanta lliure li garanteix circular amb cadira de rodes amb autonomia."
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "per fi podré anar amb el carret sense ensopegar amb cadires. les cames m'ho agrairan.",
+        "reason": "pot caminar més tranquil·la sense perill de caure o topar amb les terrasses."
+      },
+      {
+        "citizen": "montse",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "menys taules voldrà dir menys xivarri a la nit; a veure si es nota de debò.",
+        "reason": "la reducció de terrasses ajuda a baixar el soroll i millora la convivència al carrer."
+      },
+      {
+        "citizen": "karim",
+        "mood": "annoyed",
+        "satisfaction_delta": 0,
+        "quote": "si em treuen taules a l'estiu, no sé com pagaré les nòmines a final de mes.",
+        "reason": "perdre espai de terrassa durant la temporada alta li redueix directament la facturació del negoci."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "alguns cambrers i clients continuen empenyent les cadires fora de la línia per guanyar espai",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": -2,
+      "activitat": 1,
+      "soroll": 1,
+      "neteja": 0
+    }
+  },
+  "vorera-2": {
+    "interpretation": "reordenació de les terrasses i el mobiliari urbà per millorar el pas",
+    "feasible": true,
+    "measures_added": [
+      "terrace_reorder"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "jordi",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "per fi puc passar recte sense haver de demanar permís a cada cadira.",
+        "reason": "agraeix que s'alliberi un passadís recte i accessible per a la cadira de rodes"
+      },
+      {
+        "citizen": "karim",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "recol·locant les taules continuo omplint igual i tothom passa més tranquil. bon tracte.",
+        "reason": "manté el nombre de taules de la terrassa sense perdre clients ni ingressos"
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "sembla que s'hi camina més ampla amb el carret, mentre no em treguin els bancs.",
+        "reason": "veu amb bons ulls més pas per caminar, però vigila que es conservin els seients"
+      },
+      {
+        "citizen": "montse",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "reordenar està bé, però el soroll de fons a la nit serà exactament el mateix.",
+        "reason": "comprova que la mesura no redueix el volum ni l'activitat nocturna de les terrasses"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els vianants caminen més fluït pel centre de la plaça sense ensopegar amb cadires",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    }
+  },
+  "vorera-3": {
+    "interpretation": "marcar un itinerari accessible alternatiu pels carrers del voltant",
+    "feasible": true,
+    "measures_added": [
+      "accessible_route"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "karim",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "salvem la terrassa a l'estiu i tothom content. si no toquen les taules, els números surten.",
+        "reason": "manté intacta la seva terrassa en plena campanya d'estiu sense perdre cap taula"
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "ai, filla, si el camí és planer m'és igual fer una mica més de volta cap al mercat.",
+        "reason": "no li fa nosa fer una mica més de volta si la vorera nova és còmoda"
+      },
+      {
+        "citizen": "montse",
+        "mood": "uneasy",
+        "satisfaction_delta": 0,
+        "quote": "al final les terrasses continuen ocupant-ho tot i qui hi viu ha de fer marrada.",
+        "reason": "veu que el problema d'ocupació de l'espai no s'ha resolt, només s'ha esquivat"
+      },
+      {
+        "citizen": "jordi",
+        "mood": "annoyed",
+        "satisfaction_delta": 0,
+        "quote": "perquè els bars no toquin una cadira he de fer una volta sencera per la ciutat? genial.",
+        "reason": "se sent tractat com un ciutadà de segona havent de desviar-se del carrer principal"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "les associacions de persones amb mobilitat reduïda reclamen que la via principal sigui plenament accessible",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": -2,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    }
+  }
+}
