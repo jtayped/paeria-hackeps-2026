@@ -223,6 +223,25 @@ export const CITIZENS: Record<CitizenId, CitizenCard> = {
       accessories: { items: [], color: "black" },
     },
   },
+  dolors: {
+    id: "dolors",
+    name: "dolors",
+    age: 71,
+    line: "jubilada, viu al carrer de cavallers. cada vespre porta menjar i aigua als gats del solar de boters.",
+    cares: "que els gats estiguin alimentats i esterilitzats, que la deixin fer sense mirar-la malament",
+    fears: "que s'emportin els gats o que algú els faci mal",
+    color: "#8a9a3c",
+    look: {
+      body: { height: "short", build: "average", shape: "fem", age: "older" },
+      skin: "light",
+      hair: { style: "short", color: "grey", facial: "none" },
+      headwear: { kind: "none", color: "black" },
+      top: { kind: "jumper", color: "burgundy", pattern: "plain" },
+      bottom: { kind: "trousers", color: "brown" },
+      shoes: { kind: "smart", color: "black" },
+      accessories: { items: ["glasses", "bag"], color: "olive" },
+    },
+  },
 };
 
 export const START_SATISFACTION = 55;

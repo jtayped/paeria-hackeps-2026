@@ -3,7 +3,7 @@ import { MEASURES } from "./measures";
 import { PLACES } from "./places";
 import { applyResult, initialCity } from "./rules";
 import type { RawGeneratedSituation } from "./schema";
-import { SEASON } from "./situations";
+import { ROUND_OPENERS, SEASON } from "./situations";
 import { CITIZEN_IDS } from "./types";
 import type { CitizenId, ReactionResult } from "./types";
 import { buildSituation, needsNight, wavePlaces, waveReport } from "./waves";
@@ -29,6 +29,10 @@ describe("wavePlaces", () => {
     expect(wavePlaces(1)).toEqual(SEASON.map((s) => s.placeId));
     expect([...wavePlaces(2)].sort()).toEqual(Object.keys(PLACES).sort());
     expect(wavePlaces(3)).toEqual(wavePlaces(3));
+  });
+
+  it("starts a round at its handcrafted opener's place", () => {
+    for (const [wave, opener] of Object.entries(ROUND_OPENERS)) expect(wavePlaces(Number(wave))[0]).toBe(opener.placeId);
   });
 
   it("asks for a night situation in the last slot of a wave that has none", () => {

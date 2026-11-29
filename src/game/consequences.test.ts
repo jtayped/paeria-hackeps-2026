@@ -4,7 +4,7 @@ import fallbacks from "./fallbacks.json";
 import { MEASURES } from "./measures";
 import { applyPending, applyResult, initialCity, sanitize, type SanitizeContext } from "./rules";
 import type { RawReactionResult } from "./schema";
-import { SEASON } from "./situations";
+import { ROUND_OPENERS, SEASON } from "./situations";
 import type { CitizenId } from "./types";
 import { startWave, upkeepOf } from "./waves";
 
@@ -21,7 +21,8 @@ const raw = (involved: CitizenId[], over: Partial<RawReactionResult> = {}): RawR
   follow_up_deltas: zero,
   ...over,
 });
-const situation = (id: string) => SEASON.find((s) => s.id === id)!;
+const HANDCRAFTED = [...SEASON, ...Object.values(ROUND_OPENERS)];
+const situation = (id: string) => HANDCRAFTED.find((s) => s.id === id)!;
 const ctxFor = (id: string, over: Partial<SanitizeContext> = {}): SanitizeContext => {
   const s = situation(id);
   return { placeId: s.placeId, night: s.timeOfDay === "night", existing: [], catalogue: MEASURES, involved: s.involved, ...over };
@@ -45,7 +46,7 @@ describe("preset options", () => {
   });
 
   it("every stored fallback applies cleanly to its situation", () => {
-    for (const s of SEASON)
+    for (const s of HANDCRAFTED)
       for (const o of s.options) {
         const stored = (fallbacks as unknown as Record<string, RawReactionResult>)[o.id];
         expect(stored, o.id).toBeDefined();

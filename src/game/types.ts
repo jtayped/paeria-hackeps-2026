@@ -1,6 +1,6 @@
 import type { Catalogue, MeasureDef } from "./measures";
 
-export const CITIZEN_IDS = ["montse", "pol", "karim", "roser", "jordi", "laia", "joel", "maria", "nuria", "carme", "toni"] as const;
+export const CITIZEN_IDS = ["montse", "pol", "karim", "roser", "jordi", "laia", "joel", "maria", "nuria", "carme", "toni", "dolors"] as const;
 export type CitizenId = (typeof CITIZEN_IDS)[number];
 
 export const MOODS = ["delighted", "happy", "neutral", "uneasy", "annoyed", "angry"] as const;

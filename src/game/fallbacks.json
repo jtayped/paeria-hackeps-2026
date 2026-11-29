@@ -486,6 +486,168 @@
       "neteja": -1
     }
   },
+  "gats-1": {
+    "interpretation": "retirada i trasllat de la colònia de gats del solar",
+    "feasible": true,
+    "measures_added": [
+      "cats_removed"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "montse",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "per fi una mica d'higiene i menys marrameus sota les finestres a la nit.",
+        "reason": "celebra que marxin les olors, la brutícia i les baralles nocturnes al carrer."
+      },
+      {
+        "citizen": "nuria",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "almenys la tula no es posarà nerviosa, però feien mal a algú, pobres bestioles?",
+        "reason": "veu pràctic evitar conflictes amb la seva gossa, però li sap greu pels animals."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "ai, filla, feien una mica de pudor, sí, però mare de déu, feien companyia.",
+        "reason": "agraeix la neteja però sent compassió pels animals que han marxat."
+      },
+      {
+        "citizen": "dolors",
+        "mood": "angry",
+        "satisfaction_delta": -2,
+        "quote": "això és una vergonya, se'ls han endut com si fossin escombraries després de cuidar-los tant de temps.",
+        "reason": "està desconsolada i indignada perquè han desmantellat la colònia que atenia cada dia."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "apareixen rates al solar buit i nous gats s'instal·len als carrerons propers.",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": -3
+    }
+  },
+  "gats-2": {
+    "interpretation": "controlar la colònia de gats del solar amb captura, esterilització i retorn",
+    "feasible": true,
+    "measures_added": [
+      "cats_cer"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "dolors",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "per fi es fan les coses com cal. cuidats, sans i cadascú al seu lloc.",
+        "reason": "fa anys que se'n cuida i agraeix el suport oficial i veterinari"
+      },
+      {
+        "citizen": "nuria",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "és la manera més digna de fer-ho. ben controlats no donaran cap problema.",
+        "reason": "veu amb bons ulls una gestió ètica dels animals del barri"
+      },
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "pobres bèsties, almenys estaran netes i no passaran gana ni baralles.",
+        "reason": "celebra que hi hagi ordre i menys renou a les nits"
+      },
+      {
+        "citizen": "montse",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre no s'ompli de males olors ni miols a les tres de la matinada, rai.",
+        "reason": "només vol descans i comprovarà si la mesura redueix el soroll"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "veïns i voluntaris coordinen l'alimentació i disminueixen les queixes per baralles nocturnes al solar.",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 1,
+      "activitat": 0,
+      "soroll": -1,
+      "neteja": 1
+    }
+  },
+  "gats-3": {
+    "interpretation": "deixar la colònia de gats en mans dels voluntaris amb un cost mínim per al municipi",
+    "feasible": true,
+    "measures_added": [
+      "cats_volunteers"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "dolors",
+        "mood": "happy",
+        "satisfaction_delta": 1,
+        "quote": "per fi ens deixen cuidar-los tranquils, però una petita ajuda oficial per esterilitzar tampoc hauria fet cap mal.",
+        "reason": "agraeix que reconeguin la feina dels voluntaris i no facin fora els animals, tot i que troba a faltar suport econòmic."
+      },
+      {
+        "citizen": "nuria",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "almenys no se'ls emporten, però confiar-ho tot a quatre voluntaris sol acabar amb queixes de neteja.",
+        "reason": "li sembla bé respectar els animals, però tem que sense recursos municipals la zona quedi descuidada."
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "si no embruten gaire ja m'està bé, mentre no ens portin rates al barri.",
+        "reason": "no li molesta la mesura sempre que el solar es mantingui en unes condicions higièniques mínimes."
+      },
+      {
+        "citizen": "montse",
+        "mood": "uneasy",
+        "satisfaction_delta": -1,
+        "quote": "l'ajuntament s'espolsa la responsabilitat i aquí continuarem aguantant males olors i baralles cada nit.",
+        "reason": "veu la decisió com una rentada de mans que no solucionarà la brutícia ni el soroll del veïnat."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": -1
+    },
+    "follow_up": "apareixen noves menjadores improvisades i les baralles nocturnes entre felins continuen molestant el veïnat.",
+    "follow_up_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 1,
+      "neteja": -2
+    }
+  },
   "gossos-1": {
     "interpretation": "obligació de portar tots els gossos lligats als parcs municipals",
     "feasible": true,
@@ -731,6 +893,13 @@
         "satisfaction_delta": -2,
         "quote": "mentre no em toquin la furgoneta, jo a treballar. però això no s'arregla sol.",
         "reason": "Alleujat perquè no canvien les normes, però veu que el problema hi és."
+      },
+      {
+        "citizen": "dolors",
+        "mood": "neutral",
+        "satisfaction_delta": -2,
+        "quote": "doncs jo continuaré baixant cada vespre amb el pinso, com sempre. algú ho ha de fer.",
+        "reason": "Li va bé que no prohibeixin res, però es queda sola amb la feina."
       }
     ],
     "indicator_deltas": {
@@ -747,6 +916,168 @@
       "activitat": 0,
       "soroll": 0,
       "neteja": 0
+    }
+  },
+  "solar-1": {
+    "interpretation": "creació d'horts urbans al solar gestionats amb l'associació de veïns",
+    "feasible": true,
+    "measures_added": [
+      "lot_garden"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "roser",
+        "mood": "happy",
+        "satisfaction_delta": 2,
+        "quote": "ai, quina bona pensada! feia anys que això era una porqueria i ara hi haurà vida.",
+        "reason": "li agrada veure un espai net, cuidat i que la gent gran pugui aprofitar per plantar tomaques."
+      },
+      {
+        "citizen": "montse",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "mentre estigui cuidat i no porti xivarri a la nit, em sembla molt correcte.",
+        "reason": "prefereix un hort abans que un altre focus de soroll nocturn o brutícia acumulada."
+      },
+      {
+        "citizen": "nuria",
+        "mood": "neutral",
+        "satisfaction_delta": -1,
+        "quote": "està bé per al barri, però la tula continuarà sense un lloc proper per córrer.",
+        "reason": "troba la iniciativa positiva però hauria preferit un espai habilitat per a gossos."
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "millor un hort que el formigó buit, suposo, tot i que nosaltres no hi pintem gaire.",
+        "reason": "no li molesta la idea, però no és un lloc pensat per a ell i els seus amics."
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "els primers bancals s'omplen d'enciams i els veïns organitzen torns de regadiu",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 2,
+      "activitat": 2,
+      "soroll": 0,
+      "neteja": 2
+    }
+  },
+  "solar-2": {
+    "interpretation": "instal·lació d'un parc per a gossos al solar del carrer de boters",
+    "feasible": true,
+    "measures_added": [
+      "lot_dog_park"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "nuria",
+        "mood": "delighted",
+        "satisfaction_delta": 2,
+        "quote": "per fi la tula tindrà un lloc a la vora per córrer sense que ningú rondini!",
+        "reason": "fa temps que reclama espais tancats per als gossos al barri"
+      },
+      {
+        "citizen": "pol",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre puguem passar pel carrer sense problemes, cap queixa.",
+        "reason": "li és bastant indiferent, no el perjudica"
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "almenys estaran tancats i no se m'enredaran a les cames pel carrer.",
+        "reason": "prefereix que els animals estiguin acotats i no molestin a la vorera"
+      },
+      {
+        "citizen": "montse",
+        "mood": "uneasy",
+        "satisfaction_delta": -1,
+        "quote": "ja veurem qui neteja les pixades i si no ens toca aguantar lladrucs a deshora.",
+        "reason": "tem brutícia i sorolls associats a l'àrea de gossos"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "veïns de tot el barri s'hi acosten a passejar els gossos al capvespre",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 0,
+      "activitat": 2,
+      "soroll": 1,
+      "neteja": -1
+    }
+  },
+  "solar-3": {
+    "interpretation": "crear un espai juvenil al solar amb cistella, ping-pong i bancs",
+    "feasible": true,
+    "measures_added": [
+      "lot_youth_space"
+    ],
+    "measures_removed": [],
+    "new_measures": [],
+    "reactions": [
+      {
+        "citizen": "pol",
+        "mood": "delighted",
+        "satisfaction_delta": 1,
+        "quote": "per fi un lloc on estar sense que ens vinguin a fer fora cada mitja hora.",
+        "reason": "guanya un espai cèntric i obert per trobar-se amb els amics sense haver de consumir"
+      },
+      {
+        "citizen": "nuria",
+        "mood": "happy",
+        "satisfaction_delta": 0,
+        "quote": "almenys treuen aquest formigó mort del barri i hi haurà vida, m'està bé.",
+        "reason": "celebra que el solar deixi d'estar abandonat i doni vida al carrer"
+      },
+      {
+        "citizen": "roser",
+        "mood": "neutral",
+        "satisfaction_delta": 0,
+        "quote": "mentre no facin massa xivarri i no vinguin amb patinets a la vorera, que juguin.",
+        "reason": "no s'hi oposa mentre mantinguin la tranquil·litat al carrer"
+      },
+      {
+        "citizen": "montse",
+        "mood": "annoyed",
+        "satisfaction_delta": -1,
+        "quote": "ara tindrem crits i pilotes a la nit a tocar de les cases; no descansarem mai.",
+        "reason": "tem que el nou punt de trobada porti soroll nocturn a tocar dels habitatges"
+      }
+    ],
+    "indicator_deltas": {
+      "seguretat": 0,
+      "inclusio": 0,
+      "activitat": 0,
+      "soroll": 0,
+      "neteja": 0
+    },
+    "follow_up": "grups de joves s'hi apleguen cada tarda per jugar a bàsquet i xerrar",
+    "follow_up_deltas": {
+      "seguretat": 1,
+      "inclusio": 2,
+      "activitat": 3,
+      "soroll": 2,
+      "neteja": -1
     }
   },
   "vins-1": {
