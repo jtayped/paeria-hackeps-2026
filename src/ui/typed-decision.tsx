@@ -6,12 +6,14 @@ import { useGame } from "@/game/store";
 import { cn } from "@/lib/utils";
 import { Cost } from "./cost";
 import { createEstimator, NO_ESTIMATE } from "./estimator";
+import { useSheet } from "./sheet";
 
 /** The player's own decision, with its previewed cost on a corner of the confirm button. */
 export function TypedDecision() {
   const budget = useGame((s) => s.city.budget);
   const decide = useGame((s) => s.decide);
   const fetchEstimate = useGame((s) => s.estimate);
+  const { setSnap } = useSheet();
   const [text, setText] = useState("");
   const [preview, setPreview] = useState(NO_ESTIMATE);
   const [settling, setSettling] = useState(false);
@@ -47,6 +49,7 @@ export function TypedDecision() {
             setText(e.target.value);
             estimator.update(e.target.value);
           }}
+          onFocus={() => setSnap("full")}
           placeholder="l'ajuntament decideix que…"
           aria-label="la teva proposta"
           maxLength={400}

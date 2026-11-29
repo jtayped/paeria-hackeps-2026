@@ -83,13 +83,13 @@ function QuoteList({ reactions }: { reactions: Reaction[] }) {
 }
 
 /** One quote at a time behind a row of portraits, so the reactions fit a phone without hiding the square. */
-function QuotePicker({ reactions }: { reactions: Reaction[] }) {
+export function QuotePicker({ reactions }: { reactions: Reaction[] }) {
   const [picked, setPicked] = useState(0);
   const current = reactions[Math.min(picked, reactions.length - 1)];
 
   return (
     <div className="flex flex-col gap-2">
-      <div role="tablist" aria-label="què en diuen els veïns" className="flex justify-between gap-1">
+      <div role="tablist" aria-label="què en diuen els veïns" className="-m-1 flex justify-between gap-1 overflow-x-auto p-1">
         {reactions.map((r, i) => {
           const card = CITIZENS[r.citizen];
           const selected = r === current;
@@ -103,7 +103,7 @@ function QuotePicker({ reactions }: { reactions: Reaction[] }) {
               aria-label={`${card.name}, ${signed(r.satisfaction_delta)}`}
               onClick={() => setPicked(i)}
               className={cn(
-                "focus-visible:ring-ring/50 flex min-h-11 max-w-16 flex-1 flex-col items-center gap-1 rounded-xl py-1.5 outline-none transition-colors focus-visible:ring-[3px]",
+                "focus-visible:ring-ring/50 flex min-h-11 max-w-16 min-w-11 flex-1 shrink-0 flex-col items-center gap-1 rounded-xl py-1.5 outline-none transition-colors focus-visible:ring-[3px]",
                 selected && "bg-accent",
               )}
             >
@@ -130,6 +130,16 @@ function QuotePicker({ reactions }: { reactions: Reaction[] }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** What the decision did and what comes next, without the quotes. */
+export function ReactionSummary() {
+  return (
+    <section className="flex flex-col gap-3" aria-live="polite">
+      <Outcome compact />
+      <Upcoming compact />
+    </section>
   );
 }
 
