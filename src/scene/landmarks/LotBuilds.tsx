@@ -6,6 +6,7 @@ import { Layer } from "../dev/Layer";
 import { env } from "../env";
 import type { PlacedLandmark } from "./layout";
 import { buildLotUse, lotUse } from "./lot-builds";
+import { LotCats } from "./lot-cats";
 import { disposeMaterials, makeMaterials, setNight, type Role } from "./materials";
 
 /** What stands on the place's vacant lot, if it has one, for the measures built there. */
@@ -25,6 +26,7 @@ export function LotBuilds({ placeId, marks }: { placeId: string; marks: PlacedLa
         {(Object.entries(built) as [Role, THREE.BufferGeometry][]).map(([role, g]) => (
           <mesh key={role} geometry={g} material={mats[role]} castShadow receiveShadow />
         ))}
+        {lot.kind === "lot" && <LotCats placeId={placeId} lot={lot} />}
       </group>
     </Layer>
   );
