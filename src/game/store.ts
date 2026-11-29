@@ -77,6 +77,11 @@ const freshRun = () => {
   return { wave: 1, situations: SEASON, sceneIndex: 0, city, waveStart: city, previousCity: null, lastResult: null, lastDecision: null, report: null, reportFailed: false, error: null, generationFailed: false };
 };
 
+/** localStorage key of the player's saved run. */
+export const RUN_KEY = "ciutat-compartida-run";
+/** Bump when the cast, the season or the shape of the city changes: older saves lack what the code expects. */
+export const RUN_VERSION = 6;
+
 export const useGame = create<GameStore>()(
   persist(
     (set, get) => {
@@ -238,9 +243,8 @@ export const useGame = create<GameStore>()(
       };
     },
     {
-      name: "ciutat-compartida-run",
-      // bump when the cast, the season or the shape of the city changes: older saves lack what the code expects
-      version: 6,
+      name: RUN_KEY,
+      version: RUN_VERSION,
       // The dev view previews situations freely; it must never overwrite a player's saved run.
       storage: createJSONStorage(() => (useDev.getState().enabled ? sessionStorage : localStorage)),
       partialize: (s) => ({
