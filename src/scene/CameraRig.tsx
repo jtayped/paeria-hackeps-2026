@@ -5,7 +5,6 @@ import * as THREE from "three";
 import type { TerrainGeom, Vec2 } from "@/game/geometry-types";
 import type { Circle } from "./landmarks/layout";
 import { terrainAt } from "@/game/terrain";
-import { angleTo } from "./citizen-pose";
 import { env, reducedMotion } from "./env";
 import { useKeyboardMove } from "./keyboard-move";
 import { useGame } from "@/game/store";
@@ -16,12 +15,10 @@ import { DEFAULT_VIEW, liftedPolar, type SituationView } from "./spots";
 const NARROW_MIN_DISTANCE = 95;
 /** Metres kept clear around the outermost citizen: room for the figure, its ring and its hover card. */
 const GROUP_MARGIN = 4;
-/** Radians per second at the middle of the swing. */
-const ORBIT_SPEED = 0.04;
 /** How far the camera leans from the group's centre toward the citizen speaking. */
 const NUDGE = 0.5;
 
-export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame, terrain }: { placeId: string; spots: Vec2[]; radius: number; azimuth: number; orbit: [number, number]; view: SituationView; frame: Circle; terrain: TerrainGeom | undefined }) {
+export function CameraRig({ placeId, spots, radius, azimuth, view, frame, terrain }: { placeId: string; spots: Vec2[]; radius: number; azimuth: number; view: SituationView; frame: Circle; terrain: TerrainGeom | undefined }) {
   const ref = useRef<CameraControlsImpl>(null);
   const phase = useGame((s) => s.phase);
   const overview = phase === "menu" || phase === "report";
@@ -33,7 +30,6 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
   const first = useRef(true);
   /** Focal offset per metre of camera distance, reused when a click refocuses. */
   const offsetRef = useRef<[number, number] | null>(null);
-  const swing = useRef({ on: false, phase: 0 });
   const speaker = useRef<Vec2 | null>(null);
   const center = useMemo<Vec2>(() => [spots.reduce((s, p) => s + p[0], 0) / spots.length, spots.reduce((s, p) => s + p[1], 0) / spots.length], [spots]);
 
@@ -110,17 +106,6 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
       const [x, z] = env.speaker ? [center[0] + (env.speaker[0] - center[0]) * NUDGE, center[1] + (env.speaker[1] - center[1]) * NUDGE] : center;
       c.moveTo(x, c.getTarget(new THREE.Vector3()).y, z, true);
     }
-    // while the reactions load, swing back and forth across the arc the group stays in sight from, picking up wherever the camera is
-    const s = swing.current;
-    const half = (orbit[1] - orbit[0]) / 2;
-    const mid = (orbit[0] + orbit[1]) / 2;
-    const rel = angleTo(azimuth, c.azimuthAngle);
-    const was = s.on;
-    s.on = phase === "waiting" && half > 0.1;
-    if (!s.on) return;
-    if (!was) s.phase = Math.asin(THREE.MathUtils.clamp((rel - mid) / half, -1, 1));
-    s.phase += (step * ORBIT_SPEED) / half;
-    c.rotate(angleTo(rel, mid + half * Math.sin(s.phase)), 0, true);
   });
 
   return (

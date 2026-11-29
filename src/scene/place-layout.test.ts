@@ -63,10 +63,6 @@ describe.each(Object.keys(PLACES))("%s", (id) => {
     }
   });
 
-  test("the waiting camera has room to swing round the group", () => {
-    expect(layout.orbit[1] - layout.orbit[0]).toBeGreaterThan(0.2);
-  });
-
   test("bunting hangs from facades, above head height", () => {
     for (const end of layout.bunting.flat()) expect(end.y - ground(end.x, end.z)).toBeGreaterThan(4);
   });
