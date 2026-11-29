@@ -2,7 +2,6 @@ import type { CameraControlsImpl } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef, type RefObject } from "react";
 import { useGame } from "@/game/store";
-import { noteInput } from "./idle";
 
 const AXES: Record<string, [forward: number, right: number, turn: number]> = {
   KeyW: [1, 0, 0],
@@ -89,7 +88,6 @@ export function useKeyboardMove(ref: RefObject<CameraControlsImpl | null>, enabl
     const speed = groundSpeed(c.distance, fast.current);
     const goal = [dir[0] * speed, dir[1] * speed, dir[2] * TURN_SPEED];
     for (let i = 0; i < 3; i++) v[i] = easeVelocity(v[i], goal[i], step);
-    noteInput();
     // camera-controls clamps these moves to the boundary the rig sets
     if (v[0] || v[1]) {
       c.forward(v[0] * step, false);

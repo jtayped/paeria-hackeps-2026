@@ -7,7 +7,6 @@ import type { Circle } from "./landmarks/layout";
 import { terrainAt } from "@/game/terrain";
 import { angleTo } from "./citizen-pose";
 import { env, reducedMotion } from "./env";
-import { idleSeconds } from "./idle";
 import { useKeyboardMove } from "./keyboard-move";
 import { useGame } from "@/game/store";
 import { followNear, sceneUniforms } from "./materials";
@@ -17,9 +16,6 @@ import { DEFAULT_VIEW, liftedPolar, type SituationView } from "./spots";
 const NARROW_MIN_DISTANCE = 95;
 /** Metres kept clear around the outermost citizen: room for the figure, its ring and its hover card. */
 const GROUP_MARGIN = 4;
-/** Seconds without input before the camera starts swinging round the group, and before it resumes once the player has stopped it. */
-const IDLE_START = 4;
-const IDLE_RESUME = 8;
 /** Radians per second at the middle of the swing. */
 const ORBIT_SPEED = 0.04;
 /** How far the camera leans from the group's centre toward the citizen speaking. */
@@ -37,7 +33,7 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
   const first = useRef(true);
   /** Focal offset per metre of camera distance, reused when a click refocuses. */
   const offsetRef = useRef<[number, number] | null>(null);
-  const swing = useRef({ on: false, phase: 0, stopped: false });
+  const swing = useRef({ on: false, phase: 0 });
   const speaker = useRef<Vec2 | null>(null);
   const center = useMemo<Vec2>(() => [spots.reduce((s, p) => s + p[0], 0) / spots.length, spots.reduce((s, p) => s + p[1], 0) / spots.length], [spots]);
 
@@ -46,7 +42,6 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
     if (!c) return;
     const animate = !first.current && !reducedMotion;
     first.current = false;
-    swing.current.stopped = false;
     const [cx, cz] = center;
     const v = wide ? view : DEFAULT_VIEW;
     let dist = v.distance;
@@ -115,19 +110,13 @@ export function CameraRig({ placeId, spots, radius, azimuth, orbit, view, frame,
       const [x, z] = env.speaker ? [center[0] + (env.speaker[0] - center[0]) * NUDGE, center[1] + (env.speaker[1] - center[1]) * NUDGE] : center;
       c.moveTo(x, c.getTarget(new THREE.Vector3()).y, z, true);
     }
-    // swing back and forth across the arc the group stays in sight from, picking up wherever the camera is
+    // while the reactions load, swing back and forth across the arc the group stays in sight from, picking up wherever the camera is
     const s = swing.current;
-    const idle = idleSeconds();
-    const orbiting = phase === "waiting" || idle > (s.stopped ? IDLE_RESUME : IDLE_START);
     const half = (orbit[1] - orbit[0]) / 2;
     const mid = (orbit[0] + orbit[1]) / 2;
     const rel = angleTo(azimuth, c.azimuthAngle);
     const was = s.on;
-    s.on = orbiting && half > 0.1;
-    if (was && !s.on && idle < 1) {
-      s.stopped = true;
-      c.stop();
-    }
+    s.on = phase === "waiting" && half > 0.1;
     if (!s.on) return;
     if (!was) s.phase = Math.asin(THREE.MathUtils.clamp((rel - mid) / half, -1, 1));
     s.phase += (step * ORBIT_SPEED) / half;

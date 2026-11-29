@@ -28,7 +28,7 @@ export interface PlaceLayout {
   ways: Vec2[][];
   lamps: LampSpot[];
   azimuth: number;
-  /** How far the idle camera swings either side of `azimuth`, keeping the citizens in sight. */
+  /** How far the camera swings while reactions load either side of `azimuth`, keeping the citizens in sight. */
   orbit: [number, number];
   view: SituationView;
   /** What the overview frames: the island, and the landmarks that stand outside it. */
